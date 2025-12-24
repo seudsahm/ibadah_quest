@@ -7,6 +7,8 @@ class AppDimens {
   static const double p24 = 24.0;
   static const double p32 = 32.0;
   static const double p48 = 48.0;
+  static const double p64 = 64.0;
+  static const double p80 = 80.0;
 
   static const double r8 = 8.0;
   static const double r12 = 12.0;

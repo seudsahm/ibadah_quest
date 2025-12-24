@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/services.dart';
-import 'package:ibadah_quest/data/models/quest_entity.dart';
+import 'package:ibadah_quest/features/quests/data/models/quest_entity.dart';
 
 class JsonAssetLoader {
   Future<List<QuestEntity>> loadQuests(String assetPath) async {

@@ -1,0 +1,66 @@
+Analyzing ibadah_quest...                                       
+
+   info - The imported package 'integration_test' isn't a dependency of the importing package - integration_test\app_scenarios\full_user_journey_test.dart:2:8 - depend_on_referenced_packages
+  error - Target of URI doesn't exist: 'package:integration_test/integration_test.dart' - integration_test\app_scenarios\full_user_journey_test.dart:2:8 - uri_does_not_exist
+  error - Undefined name 'IntegrationTestWidgetsFlutterBinding' - integration_test\app_scenarios\full_user_journey_test.dart:10:3 - undefined_identifier
+warning - The value of the local variable 'payload' isn't used - integration_test\app_scenarios\offline_sync_simulation_test.dart:35:13 - unused_local_variable
+   info - Don't invoke 'print' in production code - integration_test\performance\stress_test.dart:37:7 - avoid_print
+   info - Don't invoke 'print' in production code - integration_test\performance\stress_test.dart:53:7 - avoid_print
+warning - Unused import: 'package:isar/isar.dart' - lib\core\providers\initialization_provider.dart:8:8 - unused_import
+   info - 'FutureProviderRef' is deprecated and shouldn't be used. will be removed in 3.0.0. Use Ref instead - lib\core\providers\initialization_provider.g.dart:23:29 - deprecated_member_use
+   info - 'AutoDisposeProviderRef' is deprecated and shouldn't be used. will be removed in 3.0.0. Use Ref instead - lib\core\providers\theme_provider.g.dart:22:27 - deprecated_member_use
+warning - Unused import: 'package:ibadah_quest/features/gamification/data/models/user_entity.dart' - lib\core\services\content_injector_service.dart:3:8 - unused_import
+warning - Unused import: 'package:flutter/services.dart' - lib\core\services\data_loader\json_asset_loader.dart:2:8 - unused_import
+   info - 'AutoDisposeFutureProviderRef' is deprecated and shouldn't be used. will be removed in 3.0.0. Use Ref instead - lib\core\services\prayer_time_service.g.dart:24:29 - deprecated_member_use
+   info - The import of 'package:flutter_riverpod/flutter_riverpod.dart' is unnecessary because all of the used elements are also provided by the import of 'package:riverpod_annotation/riverpod_annotation.dart' - lib\core\services\qaylulah_service.dart:10:8 - unnecessary_import
+   info - The constant name 'season_default' isn't a lowerCamelCase identifier - lib\core\services\season_manager.dart:4:3 - constant_identifier_names
+   info - The constant name 'season_ramadan' isn't a lowerCamelCase identifier - lib\core\services\season_manager.dart:5:3 - constant_identifier_names
+   info - The constant name 'season_eid' isn't a lowerCamelCase identifier - lib\core\services\season_manager.dart:6:3 - constant_identifier_names
+   info - The constant name 'season_hajj' isn't a lowerCamelCase identifier - lib\core\services\season_manager.dart:7:3 - constant_identifier_names
+   info - The constant name 'season_dhul_hijjah' isn't a lowerCamelCase identifier - lib\core\services\season_manager.dart:8:3 - constant_identifier_names
+   info - The import of 'dart:typed_data' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/foundation.dart' - lib\core\sync\nearby_sync_service.dart:2:8 - unnecessary_import
+warning - Unused import: 'package:flutter/foundation.dart' - lib\core\sync\supabase_client_provider.dart:1:8 - unused_import
+   info - 'ProviderRef' is deprecated and shouldn't be used. will be removed in 3.0.0. Use Ref instead - lib\core\sync\supabase_client_provider.g.dart:26:29 - deprecated_member_use
+warning - Unused import: 'package:supabase_flutter/supabase_flutter.dart' - lib\core\sync\sync_service.dart:8:8 - unused_import
+  error - The method 'findAll' isn't defined for the type 'QueryBuilder' - lib\core\sync\sync_service.dart:32:71 - undefined_method
+warning - The value of the local variable 'db' isn't used - lib\core\sync\sync_service.dart:69:13 - unused_local_variable
+warning - The value of the local variable 'remote' isn't used - lib\core\sync\sync_service.dart:78:18 - unused_local_variable
+   info - 'FutureProviderRef' is deprecated and shouldn't be used. will be removed in 3.0.0. Use Ref instead - lib\data\local_db.g.dart:22:22 - deprecated_member_use
+   info - The 'if' statement could be replaced by a null-aware assignment - lib\features\dhikr\logic\tasbeeh_controller.dart:51:5 - prefer_conditional_assignment
+   info - Use interpolation to compose strings and values - lib\features\family\logic\family_service.dart:79:12 - prefer_interpolation_to_compose_strings
+   info - Statements in an if should be enclosed in a block - lib\features\family\presentation\screens\profile_switcher_screen.dart:97:23 - curly_braces_in_flow_control_structures
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\family\presentation\screens\profile_switcher_screen.dart:140:45 - deprecated_member_use
+warning - The value of the field '_controller' isn't used - lib\features\gamification\presentation\screens\boss_battle_screen.dart:22:29 - unused_field
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\gamification\presentation\screens\boss_battle_screen.dart:131:55 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\gamification\presentation\screens\boss_battle_screen.dart:160:49 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\gamification\presentation\screens\home_screen.dart:89:49 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\gamification\presentation\screens\home_screen.dart:92:53 - deprecated_member_use
+   info - 'activeColor' is deprecated and shouldn't be used. Use activeThumbColor instead. This feature was deprecated after v3.31.0-2.0.pre - lib\features\gamification\presentation\screens\home_screen.dart:227:29 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\features\gamification\presentation\screens\profile_screen.dart:57:27 - prefer_const_constructors
+   info - Don't use 'BuildContext's across async gaps - lib\features\gamification\presentation\screens\profile_screen.dart:213:55 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps - lib\features\gamification\presentation\screens\profile_screen.dart:214:62 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps - lib\features\gamification\presentation\screens\profile_screen.dart:237:53 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps - lib\features\gamification\presentation\screens\profile_screen.dart:238:60 - use_build_context_synchronously
+   info - Use 'const' with the constructor to improve performance - lib\features\gamification\presentation\screens\profile_screen.dart:279:23 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\gamification\presentation\screens\profile_screen.dart:283:35 - prefer_const_constructors
+   info - 'AutoDisposeProviderRef' is deprecated and shouldn't be used. will be removed in 3.0.0. Use Ref instead - lib\features\gamification\providers\garden_provider.g.dart:22:26 - deprecated_member_use
+   info - 'AutoDisposeStreamProviderRef' is deprecated and shouldn't be used. will be removed in 3.0.0. Use Ref instead - lib\features\gamification\providers\log_provider.g.dart:24:31 - deprecated_member_use
+   info - 'AutoDisposeStreamProviderRef' is deprecated and shouldn't be used. will be removed in 3.0.0. Use Ref instead - lib\features\gamification\providers\user_provider.g.dart:22:25 - deprecated_member_use
+   info - 'AutoDisposeStreamProviderRef' is deprecated and shouldn't be used. will be removed in 3.0.0. Use Ref instead - lib\features\quests\providers\quest_provider.g.dart:23:27 - deprecated_member_use
+   info - 'AutoDisposeFutureProviderRef' is deprecated and shouldn't be used. will be removed in 3.0.0. Use Ref instead - lib\features\reports\pdf_generator_service.g.dart:22:25 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\social\presentation\screens\leaderboard_screen.dart:149:42 - deprecated_member_use
+   info - Don't invoke 'print' in production code - lib\features\widgets\widget_data_service.dart:10:5 - avoid_print
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\screens\main_screen.dart:34:39 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\theme\app_styles.dart:28:27 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\glass_card.dart:33:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\glass_card.dart:36:35 - deprecated_member_use
+warning - Unused import: 'package:ibadah_quest/features/quests/data/models/quest_entity.dart' - test\core\services\data_loader\json_asset_loader_test.dart:3:8 - unused_import
+   info - Use 'const' for final variables initialized to a constant value - test\core\services\data_loader\json_asset_loader_test.dart:9:7 - prefer_const_declarations
+warning - Unused import: 'package:mockito/mockito.dart' - test\core\services\prayer_time_service_test.dart:6:8 - unused_import
+warning - Unused import: 'package:ibadah_quest/core/themes/app_theme.dart' - test\core\themes\theme_controller_test.dart:3:8 - unused_import
+   info - Use interpolation to compose strings and values - test\features\family\logic\family_service_test.dart:22:16 - prefer_interpolation_to_compose_strings
+warning - Unused import: 'package:mockito/annotations.dart' - test\features\quests\logic\quest_service_test.dart:4:8 - unused_import
+warning - Unused import: 'package:mockito/mockito.dart' - test\features\quests\logic\quest_service_test.dart:5:8 - unused_import
+warning - Unused import: 'package:flutter/material.dart' - test\features\social\leaderboard_screen_test.dart:1:8 - unused_import
+
+62 issues found. (ran in 6.4s)

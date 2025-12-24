@@ -1,6 +1,6 @@
 import 'package:ibadah_quest/data/local_db.dart';
-import 'package:ibadah_quest/data/models/log_entity.dart';
-import 'package:ibadah_quest/data/models/user_entity.dart';
+import 'package:ibadah_quest/features/gamification/data/models/log_entity.dart';
+import 'package:ibadah_quest/features/gamification/data/models/user_entity.dart';
 import 'package:isar/isar.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

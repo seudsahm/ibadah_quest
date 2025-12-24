@@ -6,7 +6,7 @@ part of 'local_db.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$localDbHash() => r'0410f8c03f886cc0292eebdf601a6f129e413656';
+String _$localDbHash() => r'6aac3b1e9c36ed581c8feaa6451f80c2f199ef9c';
 
 /// See also [localDb].
 @ProviderFor(localDb)

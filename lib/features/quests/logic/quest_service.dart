@@ -1,9 +1,9 @@
-import 'package:ibadah_quest/data/models/quest_entity.dart';
-import 'package:ibadah_quest/data/models/user_entity.dart';
+import 'package:ibadah_quest/features/quests/data/models/quest_entity.dart';
+import 'package:ibadah_quest/features/gamification/data/models/user_entity.dart';
 
 class QuestService {
   final UserEntity
-  _user; // In real app, this would be a Repository or ProviderRef
+      _user; // In real app, this would be a Repository or ProviderRef
 
   QuestService(this._user);
 

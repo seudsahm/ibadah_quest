@@ -1,20 +1,56 @@
-class InsufficientFundsException implements Exception {}
+import 'package:ibadah_quest/data/local_db.dart';
+import 'package:ibadah_quest/features/family/logic/family_service.dart';
+import 'package:ibadah_quest/features/gamification/data/models/user_entity.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-class WalletService {
-  int _balance = 0;
+part 'wallet_service.g.dart';
 
-  int get balance => _balance;
+class InsufficientFundsException implements Exception {
+  final String message;
+  InsufficientFundsException([this.message = 'Insufficient Barakah Coins']);
+  @override
+  String toString() => message;
+}
 
-  void addCoins(int amount) {
-    if (amount < 0) throw ArgumentError('Cannot add negative coins');
-    _balance += amount;
+@riverpod
+class WalletService extends _$WalletService {
+  @override
+  FutureOr<int> build() async {
+    final activeUser = ref.watch(familyServiceProvider).value;
+    return activeUser?.coins ?? 0;
   }
 
-  void spendCoins(int amount) {
+  Future<void> addCoins(int amount) async {
+    if (amount < 0) throw ArgumentError('Cannot add negative coins');
+
+    final db = await ref.read(localDbProvider.future);
+    final activeUser = ref.read(familyServiceProvider).value;
+    if (activeUser == null) return;
+
+    final user = await db.userEntitys.get(activeUser.id);
+    if (user != null) {
+      user.coins += amount;
+      await db.writeTxn(() => db.userEntitys.put(user));
+      state = AsyncData(user.coins);
+    }
+  }
+
+  Future<void> spendCoins(int amount) async {
     if (amount < 0) throw ArgumentError('Cannot spend negative amount');
-    if (_balance < amount) {
+
+    final db = await ref.read(localDbProvider.future);
+    final activeUser = ref.read(familyServiceProvider).value;
+    if (activeUser == null) return;
+
+    final user = await db.userEntitys.get(activeUser.id);
+    if (user == null) return;
+
+    if (user.coins < amount) {
       throw InsufficientFundsException();
     }
-    _balance -= amount;
+
+    user.coins -= amount;
+    await db.writeTxn(() => db.userEntitys.put(user));
+    state = AsyncData(user.coins);
   }
 }

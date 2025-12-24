@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ibadah_quest/core/services/data_loader/json_asset_loader.dart';
-import 'package:ibadah_quest/data/models/quest_entity.dart';
+import 'package:ibadah_quest/features/quests/data/models/quest_entity.dart';
 
 void main() {
   group('JsonAssetLoader', () {

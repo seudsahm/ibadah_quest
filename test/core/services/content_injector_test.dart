@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ibadah_quest/core/services/content_injector_service.dart';
-import 'package:ibadah_quest/data/models/quest_entity.dart';
+import 'package:ibadah_quest/features/quests/data/models/quest_entity.dart';
 
 // Mock Repository for testing
 class MockQuestRepository {

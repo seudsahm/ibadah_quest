@@ -22,7 +22,7 @@ void main() {
       final theme = themeController.getThemeForSeason(SeasonID.season_ramadan);
       expect(theme, isA<RamadanTheme>());
       expect(theme.name, 'Ramadan');
-      expect(theme.assets.backgroundImage, contains('lantern'));
+      expect(theme.assets.backgroundImage, contains('ramadan'));
     });
 
     test('should fallback to DefaultTheme for unknown seasons', () {

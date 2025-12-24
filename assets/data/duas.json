@@ -1,0 +1,77 @@
+[
+  {
+    "title": "Sayyidul Istighfar (Master of Seeking Forgiveness)",
+    "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+    "translation": "O Allah, You are my Lord, none has the right to be worshipped except You, You created me and I am Your servant and I abide by Your covenant and promise as best I can, I take refuge in You from the evil which I have committed. I acknowledge Your favour upon me and I acknowledge my sin, so forgive me, for verily none can forgive sin except You.",
+    "transliteration": "Allahumma anta Rabbi la ilaha illa anta, khalaqtani wa ana 'abduka, wa ana 'ala 'ahdika wa wa'dika ma-stata'tu, a'udhu bika min sharri ma sana'tu, abu'u laka bini'matika 'alayya, wa abu'u bidhanbi faghfir li fa-innahu la yaghfiru-dhunuba illa anta",
+    "category": "Repentance",
+    "tags": [
+      "morning",
+      "evening",
+      "forgiveness"
+    ]
+  },
+  {
+    "title": "Morning Supplication",
+    "arabic": "اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
+    "translation": "O Allah, by You we enter the morning and by You we enter the evening, by You we live and by You we die, and to You is the Final Return.",
+    "transliteration": "Allahumma bika asbahna, wa bika amsayna, wa bika nahya, wa bika namutu wa ilaykan-nushur",
+    "category": "Daily Adhkār",
+    "tags": [
+      "morning"
+    ]
+  },
+  {
+    "title": "Evening Supplication",
+    "arabic": "اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ",
+    "translation": "O Allah, by You we enter the evening and by You we enter the morning, by You we live and by You we die, and to You is the final return.",
+    "transliteration": "Allahumma bika amsayna, wa bika asbahna, wa bika nahya wa bika namutu wa ilaykal-masir",
+    "category": "Daily Adhkār",
+    "tags": [
+      "evening"
+    ]
+  },
+  {
+    "title": "Du'a for Knowledge",
+    "arabic": "رَبِّ زِدْنِي عِلْمًا",
+    "translation": "My Lord, increase me in knowledge.",
+    "transliteration": "Rabbi zidni 'ilma",
+    "category": "Knowledge",
+    "tags": [
+      "learning",
+      "quran"
+    ]
+  },
+  {
+    "title": "Du'a for Parents",
+    "arabic": "رَّبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِمَن دَخَلَ بَيْتِيَ مُؤْمِنًا وَلِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ",
+    "translation": "My Lord, forgive me and my parents and whoever enters my house a believer and the believing men and believing women.",
+    "transliteration": "Rabbighfir li wali-walidayya wa liman dakhala baytiya mu'minan walil-mu'minina wal-mu'minat",
+    "category": "Family",
+    "tags": [
+      "parents",
+      "forgiveness"
+    ]
+  },
+  {
+    "title": "Before Eating",
+    "arabic": "بِسْمِ اللَّهِ",
+    "translation": "In the name of Allah.",
+    "transliteration": "Bismillah",
+    "category": "Food & Drink",
+    "tags": [
+      "eating"
+    ]
+  },
+  {
+    "title": "After Eating",
+    "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ",
+    "translation": "All praise is to Allah Who has fed us and given us drink and made us Muslims.",
+    "transliteration": "Alhamdu lillahil-ladhi at'amana wa saqana wa ja'alana muslimin",
+    "category": "Food & Drink",
+    "tags": [
+      "eating",
+      "gratitude"
+    ]
+  }
+]

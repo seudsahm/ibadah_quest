@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:ibadah_quest/presentation/screens/garden/garden_screen.dart';
-import 'package:ibadah_quest/presentation/screens/home/home_screen.dart';
-import 'package:ibadah_quest/presentation/screens/profile/profile_screen.dart';
-import 'package:ibadah_quest/presentation/screens/quests/quest_log_screen.dart';
+import 'package:ibadah_quest/features/dhikr/presentation/screens/tasbeeh_screen.dart';
+import 'package:ibadah_quest/features/gamification/presentation/screens/garden_screen.dart';
+import 'package:ibadah_quest/features/gamification/presentation/screens/home_screen.dart';
+import 'package:ibadah_quest/features/gamification/presentation/screens/profile_screen.dart';
+import 'package:ibadah_quest/features/quests/presentation/screens/quest_log_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -16,16 +17,15 @@ class _MainScreenState extends State<MainScreen> {
 
   final List<Widget> _screens = [
     const HomeScreen(),
+    const TasbeehScreen(),
     const QuestLogScreen(),
     const GardenScreen(),
-    const ProfileScreen(), // Replaced placeholder
+    const ProfileScreen(),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Temporary background color until we implement the dynamic background
-      backgroundColor: Colors.deepPurple,
       body: _screens[_currentIndex],
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
@@ -36,6 +36,8 @@ class _MainScreenState extends State<MainScreen> {
         unselectedItemColor: Colors.white60,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.fingerprint), label: 'Tasbeeh'),
           BottomNavigationBarItem(icon: Icon(Icons.list_alt), label: 'Quests'),
           BottomNavigationBarItem(icon: Icon(Icons.eco), label: 'Garden'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),

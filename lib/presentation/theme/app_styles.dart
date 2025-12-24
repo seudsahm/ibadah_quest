@@ -13,6 +13,12 @@ class AppStyles {
     color: Colors.white,
   );
 
+  static const TextStyle h3 = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeight.w600,
+    color: Colors.white,
+  );
+
   static const TextStyle body = TextStyle(
     fontSize: 16,
     color: Colors.white70,

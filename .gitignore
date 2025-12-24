@@ -46,3 +46,13 @@ app.*.map.json
 
 
 reference/
+
+# Environment variables (contains secrets)
+.env
+.env.*
+
+# database sql code for creating table in supabase
+supabase_schema.sql
+
+# vscode launch.json
+.vscode/launch.json

@@ -6,7 +6,7 @@ part of 'quest_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$questsStreamHash() => r'9c5710568c6c57afa99029ff5c0ebda25e31ce62';
+String _$questsStreamHash() => r'54a8df50ce8e971b6e19e32724ae3f5dc15271f5';
 
 /// See also [questsStream].
 @ProviderFor(questsStream)

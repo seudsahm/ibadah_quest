@@ -6,11 +6,11 @@ part of 'initialization_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$initializationHash() => r'0f0a4ddd5d2e39fb9e25edfd1d0f720902e4a77c';
+String _$initializationHash() => r'85d2b50e9ff682d28c2be7087c2e7ad0040d7a1a';
 
 /// See also [initialization].
 @ProviderFor(initialization)
-final initializationProvider = FutureProvider<void>.internal(
+final initializationProvider = FutureProvider<bool>.internal(
   initialization,
   name: r'initializationProvider',
   debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
@@ -20,6 +20,6 @@ final initializationProvider = FutureProvider<void>.internal(
   allTransitiveDependencies: null,
 );
 
-typedef InitializationRef = FutureProviderRef<void>;
+typedef InitializationRef = FutureProviderRef<bool>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member
