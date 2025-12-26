@@ -1,0 +1,104 @@
+[
+    {
+        "id": "ramadan_night",
+        "name": "Ramadan Night",
+        "description": "Peaceful night ambiance for Ramadan evenings",
+        "icon": "nights_stay",
+        "season": "ramadan",
+        "layers": [
+            {
+                "type": "crickets",
+                "volume": 0.3
+            },
+            {
+                "type": "wind_light",
+                "volume": 0.2
+            },
+            {
+                "type": "quranic_hum",
+                "volume": 0.1
+            }
+        ],
+        "color": "#1A237E"
+    },
+    {
+        "id": "haram_atmosphere",
+        "name": "Haram Atmosphere",
+        "description": "The blessed atmosphere of Masjid al-Haram",
+        "icon": "mosque",
+        "season": "hajj",
+        "layers": [
+            {
+                "type": "crowd_murmur",
+                "volume": 0.2
+            },
+            {
+                "type": "doves",
+                "volume": 0.15
+            },
+            {
+                "type": "tawaf_steps",
+                "volume": 0.1
+            }
+        ],
+        "color": "#212121"
+    },
+    {
+        "id": "morning_peace",
+        "name": "Morning Peace",
+        "description": "Calm morning sounds for Fajr time",
+        "icon": "wb_twilight",
+        "season": "default",
+        "layers": [
+            {
+                "type": "birds_morning",
+                "volume": 0.4
+            },
+            {
+                "type": "wind_light",
+                "volume": 0.2
+            }
+        ],
+        "color": "#FF8F00"
+    },
+    {
+        "id": "rain_barakah",
+        "name": "Rain of Barakah",
+        "description": "Blessed rain sounds for reflection",
+        "icon": "water_drop",
+        "season": "default",
+        "layers": [
+            {
+                "type": "rain_gentle",
+                "volume": 0.5
+            },
+            {
+                "type": "thunder_distant",
+                "volume": 0.1
+            }
+        ],
+        "color": "#37474F"
+    },
+    {
+        "id": "forest_dhikr",
+        "name": "Forest of Dhikr",
+        "description": "Natural sounds for meditation",
+        "icon": "forest",
+        "season": "default",
+        "layers": [
+            {
+                "type": "forest_ambiance",
+                "volume": 0.4
+            },
+            {
+                "type": "stream",
+                "volume": 0.3
+            },
+            {
+                "type": "birds",
+                "volume": 0.2
+            }
+        ],
+        "color": "#2E7D32"
+    }
+]

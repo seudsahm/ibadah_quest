@@ -1,0 +1,56 @@
+[
+    {
+        "id": 1,
+        "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+        "transliteration": "La ilaha ill-Allah wahdahu la shareeka lah, lahul-mulku wa lahul-hamd wa huwa 'ala kulli shay'in qadeer",
+        "translation": "There is no god but Allah alone, with no partner. To Him belongs the dominion and praise, and He has power over all things.",
+        "source": "The Prophet ﷺ said this is the best du'a on the Day of Arafah (Tirmidhi)",
+        "times": 100,
+        "priority": 1
+    },
+    {
+        "id": 2,
+        "arabic": "سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ",
+        "transliteration": "SubhanAllah, wal-hamdulillah, wa la ilaha ill-Allah, wa Allahu Akbar",
+        "translation": "Glory be to Allah, praise be to Allah, there is no god but Allah, Allah is the Greatest.",
+        "source": "The Prophet ﷺ encouraged these words on Arafah",
+        "times": 100,
+        "priority": 2
+    },
+    {
+        "id": 3,
+        "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ",
+        "transliteration": "Allahumma inni as'alukal-'afwa wal-'afiyah fid-dunya wal-akhirah",
+        "translation": "O Allah, I ask You for forgiveness and well-being in this world and the Hereafter.",
+        "source": "Recommended du'a for all occasions",
+        "times": 7,
+        "priority": 3
+    },
+    {
+        "id": 4,
+        "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+        "transliteration": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhab an-nar",
+        "translation": "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
+        "source": "Quran 2:201 - The most frequent du'a of the Prophet ﷺ",
+        "times": 7,
+        "priority": 4
+    },
+    {
+        "id": 5,
+        "arabic": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+        "transliteration": "Allahumma innaka 'afuwwun tuhibbul-'afwa fa'fu 'anni",
+        "translation": "O Allah, You are Forgiving and love forgiveness, so forgive me.",
+        "source": "Recommended especially for Laylat al-Qadr, also for Arafah",
+        "times": 7,
+        "priority": 5
+    },
+    {
+        "id": 6,
+        "arabic": "اللَّهُمَّ أَعْتِقْ رَقَبَتِي مِنَ النَّارِ",
+        "transliteration": "Allahumma a'tiq raqabati min an-nar",
+        "translation": "O Allah, free my neck from the Fire.",
+        "source": "On Arafah, Allah frees more people from the Fire than any other day",
+        "times": 7,
+        "priority": 6
+    }
+]

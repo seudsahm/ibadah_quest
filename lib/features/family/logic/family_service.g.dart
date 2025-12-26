@@ -6,7 +6,7 @@ part of 'family_service.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$familyServiceHash() => r'a5bacb4a8e5addf4eff30aff98a2bbcac681e780';
+String _$familyServiceHash() => r'c0af96683ff2b5d3299bc27a9cf34ba5cfc724e1';
 
 /// See also [FamilyService].
 @ProviderFor(FamilyService)

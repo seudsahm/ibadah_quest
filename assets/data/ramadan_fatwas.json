@@ -1,0 +1,98 @@
+[
+    {
+        "id": 1,
+        "category": "fasting_basics",
+        "question": "What invalidates the fast?",
+        "answer": "The fast is invalidated by: eating or drinking deliberately, intentional vomiting, sexual intercourse, menstruation/nifas, and cupping that draws blood (according to some scholars).",
+        "source": "Islamqa.info, based on scholarly consensus",
+        "collected": false
+    },
+    {
+        "id": 2,
+        "category": "fasting_basics",
+        "question": "Is it permissible to use miswak while fasting?",
+        "answer": "Yes, it is permitted and even recommended (Sunnah) to use miswak while fasting, whether before or after zawaal. The Prophet ﷺ used to use miswak while fasting.",
+        "source": "Bukhari",
+        "collected": false
+    },
+    {
+        "id": 3,
+        "category": "fasting_basics",
+        "question": "Does swallowing saliva break the fast?",
+        "answer": "No, swallowing normal saliva does not break the fast. However, gathering saliva to swallow intentionally should be avoided.",
+        "source": "Scholarly consensus",
+        "collected": false
+    },
+    {
+        "id": 4,
+        "category": "prayer",
+        "question": "Is Taraweeh prayer obligatory?",
+        "answer": "Taraweeh is a confirmed Sunnah (Sunnah Mu'akkadah), not obligatory. The Prophet ﷺ prayed it in congregation for a few nights then stopped, fearing it would become obligatory.",
+        "source": "Bukhari",
+        "collected": false
+    },
+    {
+        "id": 5,
+        "category": "prayer",
+        "question": "How many rakaat are in Taraweeh?",
+        "answer": "There is flexibility in this matter. The Prophet ﷺ prayed 8 or 11 rakaat including Witr. Some scholars permit up to 20 rakaat based on the practice of Umar (RA).",
+        "source": "Various authentic hadith",
+        "collected": false
+    },
+    {
+        "id": 6,
+        "category": "medical",
+        "question": "Do eye drops break the fast?",
+        "answer": "The majority of scholars say eye drops do not break the fast, as the eyes are not a passage for food/drink. Some scholars advise caution if a taste is felt in the throat.",
+        "source": "Fatawa Ibn Uthaymeen",
+        "collected": false
+    },
+    {
+        "id": 7,
+        "category": "medical",
+        "question": "Does injecting medication break the fast?",
+        "answer": "Non-nutritive injections (like insulin for diabetics or vaccines) do not break the fast. However, IV drips with nutrients do break the fast.",
+        "source": "Islamic Fiqh Council ruling",
+        "collected": false
+    },
+    {
+        "id": 8,
+        "category": "exemptions",
+        "question": "Who is exempt from fasting?",
+        "answer": "The sick (temporary illness), travelers, pregnant and nursing women (if fearing harm), the elderly who cannot fast, and those with chronic illness that makes fasting harmful.",
+        "source": "Quran 2:184-185",
+        "collected": false
+    },
+    {
+        "id": 9,
+        "category": "exemptions",
+        "question": "What about those who miss fasts due to illness?",
+        "answer": "If the illness is temporary, one must make up the missed days later. If chronic/permanent and fasting causes hardship, one pays fidyah (feeding a poor person for each day).",
+        "source": "Quran 2:184",
+        "collected": false
+    },
+    {
+        "id": 10,
+        "category": "zakat",
+        "question": "When should Zakat al-Fitr be paid?",
+        "answer": "Zakat al-Fitr should be paid before the Eid prayer. The best time is after Fajr on Eid day but before the prayer. It becomes obligatory at sunset on the last day of Ramadan.",
+        "source": "Abu Dawud, Ibn Majah",
+        "collected": false
+    },
+    {
+        "id": 11,
+        "category": "zakat",
+        "question": "How much is Zakat al-Fitr?",
+        "answer": "One sa' (approximately 2.5-3 kg) of the staple food of the land (dates, barley, wheat, rice, etc.) for each person in the household, including children.",
+        "source": "Bukhari, Muslim",
+        "collected": false
+    },
+    {
+        "id": 12,
+        "category": "laylat_alqadr",
+        "question": "When is Laylat al-Qadr?",
+        "answer": "Laylat al-Qadr is in the last ten nights of Ramadan, most likely on one of the odd nights (21st, 23rd, 25th, 27th, or 29th). Many scholars say the 27th night is most likely.",
+        "source": "Bukhari, Muslim",
+        "collected": false
+    }
+]

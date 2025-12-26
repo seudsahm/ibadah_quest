@@ -1,0 +1,182 @@
+[
+    {
+        "id": "quiz_fatiha_ayat",
+        "category": "quran",
+        "difficulty": "easy",
+        "question": "How many verses are in Surah Al-Fatiha?",
+        "options": [
+            "5",
+            "6",
+            "7",
+            "8"
+        ],
+        "correct_answer": "7",
+        "explanation": "Surah Al-Fatiha has 7 verses and is known as 'The Opening' of the Quran.",
+        "xp_reward": 10
+    },
+    {
+        "id": "quiz_pillars_islam",
+        "category": "fiqh",
+        "difficulty": "easy",
+        "question": "How many pillars are there in Islam?",
+        "options": [
+            "3",
+            "4",
+            "5",
+            "6"
+        ],
+        "correct_answer": "5",
+        "explanation": "The 5 pillars are: Shahada, Salah, Zakat, Sawm, and Hajj.",
+        "xp_reward": 10
+    },
+    {
+        "id": "quiz_prophet_miracle",
+        "category": "seerah",
+        "difficulty": "medium",
+        "question": "What was the greatest miracle given to Prophet Muhammad ﷺ?",
+        "options": [
+            "Splitting the moon",
+            "The Quran",
+            "Isra and Mi'raj",
+            "The spring of water"
+        ],
+        "correct_answer": "The Quran",
+        "explanation": "The Quran is the everlasting miracle that remains until the Day of Judgment.",
+        "xp_reward": 15
+    },
+    {
+        "id": "quiz_salah_count",
+        "category": "fiqh",
+        "difficulty": "easy",
+        "question": "How many obligatory prayers are there in a day?",
+        "options": [
+            "3",
+            "4",
+            "5",
+            "7"
+        ],
+        "correct_answer": "5",
+        "explanation": "The 5 daily prayers are: Fajr, Dhuhr, Asr, Maghrib, and Isha.",
+        "xp_reward": 10
+    },
+    {
+        "id": "quiz_ramadan_month",
+        "category": "fiqh",
+        "difficulty": "easy",
+        "question": "Which Islamic month is Ramadan?",
+        "options": [
+            "8th",
+            "9th",
+            "10th",
+            "11th"
+        ],
+        "correct_answer": "9th",
+        "explanation": "Ramadan is the 9th month of the Islamic calendar.",
+        "xp_reward": 10
+    },
+    {
+        "id": "quiz_first_revelation",
+        "category": "quran",
+        "difficulty": "medium",
+        "question": "What was the first word revealed to Prophet Muhammad ﷺ?",
+        "options": [
+            "Bismillah",
+            "Alhamdulillah",
+            "Iqra",
+            "SubhanAllah"
+        ],
+        "correct_answer": "Iqra",
+        "explanation": "'Iqra' means 'Read' - the first word of Surah Al-Alaq.",
+        "xp_reward": 15
+    },
+    {
+        "id": "quiz_hajj_day",
+        "category": "hadith",
+        "difficulty": "medium",
+        "question": "On which day of Dhul-Hijjah do pilgrims stand at Arafah?",
+        "options": [
+            "8th",
+            "9th",
+            "10th",
+            "11th"
+        ],
+        "correct_answer": "9th",
+        "explanation": "Standing at Arafah on the 9th of Dhul-Hijjah is the main pillar of Hajj.",
+        "xp_reward": 15
+    },
+    {
+        "id": "quiz_dua_protection",
+        "category": "dua",
+        "difficulty": "medium",
+        "question": "Which Surah is known for protection and is recited 3 times morning and evening?",
+        "options": [
+            "Al-Fatiha",
+            "Al-Ikhlas",
+            "Al-Falaq",
+            "Al-Nas"
+        ],
+        "correct_answer": "Al-Ikhlas",
+        "explanation": "Al-Ikhlas, Al-Falaq, and Al-Nas (Mu'awwidhat) are all recited for protection.",
+        "xp_reward": 15
+    },
+    {
+        "id": "quiz_zakat_nisab",
+        "category": "fiqh",
+        "difficulty": "hard",
+        "question": "What is the percentage of Zakat on savings?",
+        "options": [
+            "1.5%",
+            "2%",
+            "2.5%",
+            "5%"
+        ],
+        "correct_answer": "2.5%",
+        "explanation": "Zakat on savings is 2.5% of wealth above the nisab threshold.",
+        "xp_reward": 20
+    },
+    {
+        "id": "quiz_night_journey",
+        "category": "seerah",
+        "difficulty": "hard",
+        "question": "Where did the Prophet ﷺ lead all prophets in prayer during Isra?",
+        "options": [
+            "Mecca",
+            "Medina",
+            "Al-Aqsa",
+            "Cave of Hira"
+        ],
+        "correct_answer": "Al-Aqsa",
+        "explanation": "During the Night Journey, Prophet Muhammad ﷺ led all prophets in prayer at Masjid Al-Aqsa.",
+        "xp_reward": 20
+    },
+    {
+        "id": "quiz_quran_surahs",
+        "category": "quran",
+        "difficulty": "medium",
+        "question": "How many Surahs are in the Quran?",
+        "options": [
+            "100",
+            "110",
+            "114",
+            "120"
+        ],
+        "correct_answer": "114",
+        "explanation": "The Quran has 114 Surahs (chapters).",
+        "xp_reward": 15
+    },
+    {
+        "id": "quiz_first_muezzin",
+        "category": "hadith",
+        "difficulty": "hard",
+        "question": "Who was the first muezzin in Islam?",
+        "options": [
+            "Abu Bakr (RA)",
+            "Bilal (RA)",
+            "Umar (RA)",
+            "Ali (RA)"
+        ],
+        "correct_answer": "Bilal (RA)",
+        "explanation": "Bilal ibn Rabah (RA) was chosen by the Prophet ﷺ as the first muezzin.",
+        "xp_reward": 20
+    }
+]

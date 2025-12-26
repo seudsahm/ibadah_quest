@@ -1,0 +1,73 @@
+[
+    {
+        "id": "sleep_struggle",
+        "name": "The Sleep Giant",
+        "arabic_name": "عملاق النوم",
+        "description": "Your nafs is pulling you towards excessive sleep. Fight it by tapping rapidly to wake up!",
+        "type": "rapid_tap",
+        "target_count": 30,
+        "time_limit_seconds": 10,
+        "xp_reward": 50,
+        "boss_icon": "bedtime",
+        "boss_color": "#5C6BC0",
+        "trigger": "morning",
+        "motivational_quote": "The Prophet ﷺ said: 'O Allah, bless my Ummah in their early mornings.'"
+    },
+    {
+        "id": "distraction_demon",
+        "name": "Distraction Demon",
+        "arabic_name": "شيطان التشتت",
+        "description": "Focus your mind! Shake your phone to dispel the distractions.",
+        "type": "shake",
+        "target_count": 15,
+        "time_limit_seconds": 8,
+        "xp_reward": 40,
+        "boss_icon": "phone_android",
+        "boss_color": "#EF5350",
+        "trigger": "prayer_time",
+        "motivational_quote": "Successful indeed are the believers who are humble in their prayers. (Quran 23:1-2)"
+    },
+    {
+        "id": "procrastination_phantom",
+        "name": "Procrastination Phantom",
+        "arabic_name": "شبح التسويف",
+        "description": "Don't delay your good deeds! Hold down to build determination.",
+        "type": "long_press",
+        "target_duration_seconds": 5,
+        "time_limit_seconds": 7,
+        "xp_reward": 45,
+        "boss_icon": "hourglass_empty",
+        "boss_color": "#FF9800",
+        "trigger": "quest_pending",
+        "motivational_quote": "Hasten to do good deeds before you are overtaken by trials. (Muslim)"
+    },
+    {
+        "id": "anger_titan",
+        "name": "Anger Titan",
+        "arabic_name": "عملاق الغضب",
+        "description": "Control your anger! Breathe and tap slowly in a calming pattern.",
+        "type": "slow_tap",
+        "target_count": 10,
+        "interval_ms": 1000,
+        "tolerance_ms": 200,
+        "xp_reward": 60,
+        "boss_icon": "local_fire_department",
+        "boss_color": "#D32F2F",
+        "trigger": "random",
+        "motivational_quote": "The strong man is not the one who can overpower others, but the one who controls himself when angry. (Bukhari)"
+    },
+    {
+        "id": "greed_goblin",
+        "name": "Greed Goblin",
+        "arabic_name": "غول الطمع",
+        "description": "Resist worldly attachment! Swipe away the distractions.",
+        "type": "swipe_away",
+        "target_count": 20,
+        "time_limit_seconds": 12,
+        "xp_reward": 55,
+        "boss_icon": "attach_money",
+        "boss_color": "#4CAF50",
+        "trigger": "random",
+        "motivational_quote": "Richness is not having many possessions, but richness is self-contentment. (Bukhari)"
+    }
+]

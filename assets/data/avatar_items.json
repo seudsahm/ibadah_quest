@@ -1,0 +1,113 @@
+[
+    {
+        "id": "avatar_base_male",
+        "category": "base",
+        "name": "Default Male",
+        "icon": "person",
+        "color": "#4CAF50",
+        "cost": 0,
+        "unlocked_by_default": true
+    },
+    {
+        "id": "avatar_base_female",
+        "category": "base",
+        "name": "Default Female",
+        "icon": "person",
+        "color": "#E91E63",
+        "cost": 0,
+        "unlocked_by_default": true
+    },
+    {
+        "id": "hat_kufi",
+        "category": "hat",
+        "name": "Kufi Cap",
+        "icon": "accessibility_new",
+        "color": "#795548",
+        "cost": 100,
+        "description": "Traditional Islamic kufi cap"
+    },
+    {
+        "id": "hat_turban",
+        "category": "hat",
+        "name": "White Turban",
+        "icon": "accessibility_new",
+        "color": "#FFFFFF",
+        "cost": 200,
+        "description": "Elegant white turban"
+    },
+    {
+        "id": "border_gold",
+        "category": "border",
+        "name": "Golden Border",
+        "icon": "filter_frames",
+        "color": "#FFD700",
+        "cost": 150,
+        "description": "Premium golden avatar border"
+    },
+    {
+        "id": "border_diamond",
+        "category": "border",
+        "name": "Diamond Border",
+        "icon": "filter_frames",
+        "color": "#00BCD4",
+        "cost": 300,
+        "description": "Rare diamond avatar border"
+    },
+    {
+        "id": "bg_masjid",
+        "category": "background",
+        "name": "Masjid Silhouette",
+        "icon": "mosque",
+        "color": "#1A237E",
+        "cost": 250,
+        "description": "Beautiful mosque background"
+    },
+    {
+        "id": "bg_kaaba",
+        "category": "background",
+        "name": "Kaaba at Night",
+        "icon": "nights_stay",
+        "color": "#212121",
+        "cost": 500,
+        "description": "Majestic Kaaba night scene"
+    },
+    {
+        "id": "title_hafiz",
+        "category": "title",
+        "name": "Hafiz",
+        "icon": "menu_book",
+        "color": "#4CAF50",
+        "cost": 0,
+        "unlocked_by_default": false,
+        "unlock_condition": "Complete 1 Quran Khitmah"
+    },
+    {
+        "id": "title_mujtahid",
+        "category": "title",
+        "name": "Mujtahid",
+        "icon": "psychology",
+        "color": "#9C27B0",
+        "cost": 0,
+        "unlocked_by_default": false,
+        "unlock_condition": "Win 10 Nafs Battles"
+    },
+    {
+        "id": "title_mujahid",
+        "category": "title",
+        "name": "Mujahid",
+        "icon": "shield",
+        "color": "#FF5722",
+        "cost": 0,
+        "unlocked_by_default": false,
+        "unlock_condition": "Complete 100 Quests"
+    },
+    {
+        "id": "effect_sparkle",
+        "category": "effect",
+        "name": "Sparkle Effect",
+        "icon": "auto_awesome",
+        "color": "#FFEB3B",
+        "cost": 400,
+        "description": "Glittering sparkle particles"
+    }
+]

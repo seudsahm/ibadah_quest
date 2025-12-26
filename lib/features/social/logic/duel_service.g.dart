@@ -6,7 +6,7 @@ part of 'duel_service.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$duelServiceHash() => r'd3b153befb295fafcbdc0600c6638c6e2639043d';
+String _$duelServiceHash() => r'72b70210a572b3d6825ab9099f31ca7a6f15256f';
 
 /// See also [DuelService].
 @ProviderFor(DuelService)

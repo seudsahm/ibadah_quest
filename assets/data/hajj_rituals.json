@@ -1,0 +1,62 @@
+[
+    {
+        "id": 1,
+        "day": 8,
+        "name": "Yawm al-Tarwiyah",
+        "ritual": "Ihram & Departure to Mina",
+        "description": "Pilgrims enter Ihram and travel to Mina, spending the day in prayer and preparation.",
+        "dua": "اللَّهُمَّ إِنِّي أُرِيدُ الْحَجَّ فَيَسِّرْهُ لِي وَتَقَبَّلْهُ مِنِّي",
+        "dua_english": "O Allah, I intend to perform Hajj, so make it easy for me and accept it from me.",
+        "virtues": "The Prophet ﷺ advised spending extra time in dhikr during this day."
+    },
+    {
+        "id": 2,
+        "day": 9,
+        "name": "Yawm Arafah",
+        "ritual": "Standing at Arafat (Wuquf)",
+        "description": "The most important pillar of Hajj. Pilgrims stand at Arafat from Dhuhr to Maghrib in supplication.",
+        "dua": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+        "dua_english": "There is no god but Allah alone, with no partner. To Him belongs the dominion and praise, and He has power over all things.",
+        "virtues": "Fasting on Arafah expiates sins of the past and coming year for non-pilgrims."
+    },
+    {
+        "id": 3,
+        "day": 10,
+        "name": "Yawm al-Nahr",
+        "ritual": "Stoning, Sacrifice, Shaving, Tawaf",
+        "description": "The busiest day: stone Jamrat al-Aqabah, offer sacrifice, shave/cut hair, perform Tawaf al-Ifadhah.",
+        "dua": "اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ لَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ وَلِلَّهِ الْحَمْدُ",
+        "dua_english": "Allah is the Greatest, Allah is the Greatest. There is no god but Allah. Allah is the Greatest, Allah is the Greatest, and to Allah belongs all praise.",
+        "virtues": "This is Eid al-Adha, the greatest day of the year according to many scholars."
+    },
+    {
+        "id": 4,
+        "day": 11,
+        "name": "First Day of Tashreeq",
+        "ritual": "Stoning All Three Jamarat",
+        "description": "Pilgrims stone all three Jamarat after Dhuhr, spending the night in Mina.",
+        "dua": "اللَّهُ أَكْبَرُ",
+        "dua_english": "Allah is the Greatest.",
+        "virtues": "Days of Tashreeq are days of eating, drinking, and remembering Allah."
+    },
+    {
+        "id": 5,
+        "day": 12,
+        "name": "Second Day of Tashreeq",
+        "ritual": "Stoning & Optional Departure",
+        "description": "Stone all three Jamarat. Pilgrims may leave Mina before sunset if they wish to shorten their stay.",
+        "dua": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+        "dua_english": "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
+        "virtues": "The Prophet ﷺ made this du'a frequently during Hajj."
+    },
+    {
+        "id": 6,
+        "day": 13,
+        "name": "Third Day of Tashreeq",
+        "ritual": "Final Stoning & Farewell Tawaf",
+        "description": "Those who stayed stone all three Jamarat, then perform Tawaf al-Wada (Farewell Tawaf).",
+        "dua": "اللَّهُمَّ اجْعَلْهُ حَجًّا مَبْرُورًا وَذَنْبًا مَغْفُورًا وَسَعْيًا مَشْكُورًا",
+        "dua_english": "O Allah, make it an accepted Hajj, a forgiven sin, and an appreciated effort.",
+        "virtues": "A pilgrim returns from a proper Hajj as pure as the day they were born."
+    }
+]

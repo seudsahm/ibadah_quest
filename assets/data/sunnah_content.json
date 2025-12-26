@@ -1,0 +1,120 @@
+{
+    "default": [
+        {
+            "id": "morning_adhkar",
+            "title": "Morning Adhkār",
+            "arabic": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ",
+            "transliteration": "Asbahna wa asbahal mulku lillah",
+            "translation": "We have reached the morning and at this time all sovereignty belongs to Allah.",
+            "source": "Abu Dawud",
+            "category": "adhkar",
+            "xp_reward": 10
+        },
+        {
+            "id": "evening_adhkar",
+            "title": "Evening Adhkār",
+            "arabic": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ",
+            "transliteration": "Amsayna wa amsal mulku lillah",
+            "translation": "We have reached the evening and at this time all sovereignty belongs to Allah.",
+            "source": "Abu Dawud",
+            "category": "adhkar",
+            "xp_reward": 10
+        },
+        {
+            "id": "fasting_monday_thursday",
+            "title": "Fasting Monday & Thursday",
+            "description": "The Prophet ﷺ used to fast on Mondays and Thursdays.",
+            "hadith": "Deeds are presented on Monday and Thursday, and I love that my deeds be presented while I am fasting.",
+            "source": "Tirmidhi",
+            "category": "sunnah_fasting",
+            "xp_reward": 25
+        }
+    ],
+    "ramadan": [
+        {
+            "id": "taraweeh_sunnah",
+            "title": "Taraweeh Prayer",
+            "description": "Praying Qiyam (Taraweeh) during Ramadan nights.",
+            "hadith": "Whoever prays during the nights of Ramadan with faith and seeking reward, all his previous sins will be forgiven.",
+            "source": "Bukhari & Muslim",
+            "category": "prayer",
+            "xp_reward": 30
+        },
+        {
+            "id": "suhoor_blessing",
+            "title": "Blessing of Suhoor",
+            "description": "Having Suhoor before Fajr during fasting days.",
+            "hadith": "Have Suhoor, for indeed in Suhoor there is blessing.",
+            "source": "Bukhari & Muslim",
+            "category": "sunnah_food",
+            "xp_reward": 15
+        },
+        {
+            "id": "iftar_hastening",
+            "title": "Hastening to Break Fast",
+            "description": "Breaking the fast as soon as the sun sets.",
+            "hadith": "The people will remain upon goodness so long as they hasten to break the fast.",
+            "source": "Bukhari & Muslim",
+            "category": "sunnah_food",
+            "xp_reward": 15
+        },
+        {
+            "id": "laylatul_qadr",
+            "title": "Seeking Laylatul Qadr",
+            "description": "Seeking the Night of Decree in the last 10 nights.",
+            "hadith": "Seek it in the last ten nights on the odd nights.",
+            "source": "Bukhari",
+            "category": "special_nights",
+            "xp_reward": 50
+        }
+    ],
+    "dhul_hijjah": [
+        {
+            "id": "first_ten_days",
+            "title": "First 10 Days of Dhul-Hijjah",
+            "description": "These are the best days of the year for good deeds.",
+            "hadith": "There are no days during which righteous deeds are more beloved to Allah than these ten days.",
+            "source": "Bukhari",
+            "category": "special_days",
+            "xp_reward": 30
+        },
+        {
+            "id": "takbir_tashreeq",
+            "title": "Takbīr of Tashreeq",
+            "arabic": "اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ لَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ وَلِلَّهِ الْحَمْدُ",
+            "description": "Reciting Takbīr from Fajr of Arafah until Asr on the 13th Dhul-Hijjah.",
+            "source": "Ibn Abi Shaybah",
+            "category": "dhikr",
+            "xp_reward": 20
+        },
+        {
+            "id": "arafah_fasting",
+            "title": "Fasting Day of Arafah",
+            "description": "Fasting on the Day of Arafah for non-pilgrims.",
+            "hadith": "Fasting on the Day of Arafah expiates the sins of the previous year and the coming year.",
+            "source": "Muslim",
+            "category": "sunnah_fasting",
+            "xp_reward": 40
+        }
+    ],
+    "ashura": [
+        {
+            "id": "ashura_fasting",
+            "title": "Fasting on Ashura",
+            "description": "Fasting on the 10th of Muharram.",
+            "hadith": "Fasting the day of Ashura, I hope Allah will expiate the sins of the year before it.",
+            "source": "Muslim",
+            "category": "sunnah_fasting",
+            "xp_reward": 35
+        },
+        {
+            "id": "ninth_muharram",
+            "title": "Fasting 9th of Muharram",
+            "description": "Adding the 9th with the 10th to differ from the People of the Book.",
+            "hadith": "If I live to see the next year, I will fast the ninth day (along with the tenth).",
+            "source": "Muslim",
+            "category": "sunnah_fasting",
+            "xp_reward": 20
+        }
+    ]
+}

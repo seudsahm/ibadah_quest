@@ -1,0 +1,58 @@
+[
+    {
+        "id": 1,
+        "category": "hydration",
+        "tip_ar": "اشرب الماء ببطء بدلاً من دفعة واحدة",
+        "tip_en": "Drink water slowly instead of gulping it all at once.",
+        "detail_en": "Spreading water intake between Iftar and Suhoor helps maintain hydration levels throughout the fast."
+    },
+    {
+        "id": 2,
+        "category": "hydration",
+        "tip_ar": "تجنب المشروبات الغازية والكافيين",
+        "tip_en": "Avoid caffeinated and carbonated drinks.",
+        "detail_en": "Caffeine is a diuretic and can lead to dehydration during fasting hours."
+    },
+    {
+        "id": 3,
+        "category": "nutrition",
+        "tip_ar": "ابدأ إفطارك بالتمر والماء",
+        "tip_en": "Break your fast with dates and water.",
+        "detail_en": "Following the Sunnah, dates provide natural sugars for quick energy while being gentle on the stomach."
+    },
+    {
+        "id": 4,
+        "category": "nutrition",
+        "tip_ar": "تناول وجبة سحور متوازنة غنية بالبروتين",
+        "tip_en": "Eat a balanced Suhoor rich in protein and fiber.",
+        "detail_en": "Foods like eggs, oats, and whole grains help sustain energy levels throughout the day."
+    },
+    {
+        "id": 5,
+        "category": "nutrition",
+        "tip_ar": "تجنب الأطعمة المقلية والمالحة",
+        "tip_en": "Avoid fried and salty foods.",
+        "detail_en": "Excess salt increases thirst during fasting, and fried foods can cause indigestion."
+    },
+    {
+        "id": 6,
+        "category": "suhoor",
+        "tip_ar": "لا تفوت السحور فهو بركة",
+        "tip_en": "Do not skip Suhoor – it is blessed.",
+        "detail_en": "The Prophet ﷺ said: 'Take Suhoor, for there is blessing in it.' (Bukhari & Muslim)"
+    },
+    {
+        "id": 7,
+        "category": "suhoor",
+        "tip_ar": "أخّر السحور ما استطعت",
+        "tip_en": "Delay Suhoor as much as possible.",
+        "detail_en": "Eating close to Fajr helps shorten the fasting window and is a Sunnah practice."
+    },
+    {
+        "id": 8,
+        "category": "iftar",
+        "tip_ar": "عجّل الفطور عند غروب الشمس",
+        "tip_en": "Hasten to break your fast at sunset.",
+        "detail_en": "The Prophet ﷺ said: 'The people will continue to be fine as long as they hasten to break the fast.' (Bukhari & Muslim)"
+    }
+]

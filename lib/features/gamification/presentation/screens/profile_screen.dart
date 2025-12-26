@@ -7,7 +7,6 @@ import 'package:ibadah_quest/features/gamification/providers/user_provider.dart'
 import 'package:ibadah_quest/features/family/presentation/screens/profile_switcher_screen.dart';
 import 'package:ibadah_quest/presentation/theme/app_dimens.dart';
 import 'package:ibadah_quest/presentation/theme/app_styles.dart';
-import 'package:ibadah_quest/core/providers/season_provider.dart';
 import 'package:ibadah_quest/core/services/season_manager.dart';
 import 'package:ibadah_quest/presentation/widgets/glass_card.dart';
 import 'package:ibadah_quest/features/social/presentation/screens/leaderboard_screen.dart';
@@ -42,32 +41,60 @@ class ProfileScreen extends ConsumerWidget {
                 const SizedBox(height: AppDimens.p24),
 
                 // User Card
-                GlassCard(
-                  child: Row(
-                    children: [
-                      const CircleAvatar(
-                        radius: 30,
-                        backgroundColor: Colors.white24,
-                        child:
-                            Icon(Icons.person, size: 32, color: Colors.white),
-                      ),
-                      const SizedBox(width: AppDimens.p16),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          userAsync.when(
-                            data: (user) => Text(user?.name ?? 'Musafir',
-                                style: AppStyles.h2),
-                            loading: () =>
-                                const Text('Loading...', style: AppStyles.body),
-                            error: (_, __) =>
-                                const Text('Error', style: AppStyles.body),
+                GestureDetector(
+                  onTap: () => _showSeasonDialog(context, ref),
+                  child: GlassCard(
+                    padding: const EdgeInsets.all(16),
+                    child: Row(
+                      children: [
+                        const CircleAvatar(
+                          radius: 35,
+                          backgroundColor: Colors.white24,
+                          child:
+                              Icon(Icons.person, size: 40, color: Colors.white),
+                        ),
+                        const SizedBox(width: AppDimens.p16),
+                        Expanded(
+                          child: userAsync.when(
+                            data: (user) => Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(user?.name ?? 'Musafir',
+                                    style: AppStyles.h2),
+                                const SizedBox(height: 4),
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 8, vertical: 2),
+                                      decoration: BoxDecoration(
+                                        color: Colors.amber.withOpacity(0.2),
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: Text('Lvl ${user?.level ?? 1}',
+                                          style: AppStyles.caption.copyWith(
+                                              color: Colors.amberAccent)),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Text('${user?.xp ?? 0} XP',
+                                        style: AppStyles.caption),
+                                  ],
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                    '${user?.currentStreak ?? 0} Day Streak 🔥',
+                                    style: AppStyles.caption
+                                        .copyWith(color: Colors.orangeAccent)),
+                              ],
+                            ),
+                            loading: () => const CircularProgressIndicator(),
+                            error: (e, _) => Text('Error: $e'),
                           ),
-                          Text('Member since 1445 AH',
-                              style: AppStyles.caption),
-                        ],
-                      ),
-                    ],
+                        ),
+                        const Icon(Icons.settings_display_outlined,
+                            color: Colors.white38),
+                      ],
+                    ),
                   ),
                 ),
 
@@ -175,45 +202,7 @@ class ProfileScreen extends ConsumerWidget {
                             style: AppStyles.caption),
                         trailing: const Icon(Icons.chevron_right,
                             color: Colors.white54),
-                        onTap: () {
-                          showDialog(
-                            context: context,
-                            builder: (context) => AlertDialog(
-                              backgroundColor: Colors.indigo.shade900,
-                              title: const Text('Select Season',
-                                  style: AppStyles.h2),
-                              content: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  ListTile(
-                                    title: const Text('Default Season',
-                                        style: AppStyles.body),
-                                    leading: const Icon(Icons.wb_sunny,
-                                        color: Colors.amber),
-                                    onTap: () {
-                                      ref
-                                          .read(seasonProvider.notifier)
-                                          .setSeason(SeasonID.season_default);
-                                      Navigator.pop(context);
-                                    },
-                                  ),
-                                  ListTile(
-                                    title: const Text('Ramadan Mode',
-                                        style: AppStyles.body),
-                                    leading: const Icon(Icons.nightlight_round,
-                                        color: Colors.cyanAccent),
-                                    onTap: () {
-                                      ref
-                                          .read(seasonProvider.notifier)
-                                          .setSeason(SeasonID.season_ramadan);
-                                      Navigator.pop(context);
-                                    },
-                                  ),
-                                ],
-                              ),
-                            ),
-                          );
-                        },
+                        onTap: () => _showSeasonDialog(context, ref),
                       ),
                       const Divider(color: Colors.white24, height: 1),
                       ListTile(
@@ -681,6 +670,95 @@ class ProfileScreen extends ConsumerWidget {
             child: const Text('Save PIN'),
           ),
         ],
+      ),
+    );
+  }
+
+  void _showSeasonDialog(BuildContext context, WidgetRef ref) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: Colors.indigo.shade900,
+        title: const Text('Select Season', style: AppStyles.h2),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              title: const Text('Default Season', style: AppStyles.body),
+              leading: const Icon(Icons.wb_sunny, color: Colors.amber),
+              onTap: () {
+                ref
+                    .read(seasonManagerProvider.notifier)
+                    .setSeason(SeasonID.season_default);
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              title: const Text('Ramadan Mode', style: AppStyles.body),
+              leading:
+                  const Icon(Icons.nightlight_round, color: Colors.cyanAccent),
+              onTap: () {
+                ref
+                    .read(seasonManagerProvider.notifier)
+                    .setSeason(SeasonID.season_ramadan);
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              title: const Text('Eid al-Fitr', style: AppStyles.body),
+              leading: const Icon(Icons.celebration, color: Colors.greenAccent),
+              onTap: () {
+                ref
+                    .read(seasonManagerProvider.notifier)
+                    .setSeason(SeasonID.season_eid_fitr);
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              title: const Text('Eid al-Adha', style: AppStyles.body),
+              leading: const Icon(Icons.mosque, color: Colors.amberAccent),
+              onTap: () {
+                ref
+                    .read(seasonManagerProvider.notifier)
+                    .setSeason(SeasonID.season_eid_adha);
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              title: const Text('Weekly Sunnah', style: AppStyles.body),
+              leading:
+                  const Icon(Icons.wb_twilight, color: Colors.orangeAccent),
+              onTap: () {
+                ref
+                    .read(seasonManagerProvider.notifier)
+                    .setSeason(SeasonID.season_sunnah);
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              title:
+                  const Text('Sha\'ban (Preparation)', style: AppStyles.body),
+              leading: const Icon(Icons.hourglass_bottom,
+                  color: Colors.indigoAccent),
+              onTap: () {
+                ref
+                    .read(seasonManagerProvider.notifier)
+                    .setSeason(SeasonID.season_shaban);
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              title: const Text('Ashura (Atonement)', style: AppStyles.body),
+              leading: const Icon(Icons.waves, color: Colors.cyanAccent),
+              onTap: () {
+                ref
+                    .read(seasonManagerProvider.notifier)
+                    .setSeason(SeasonID.season_ashura);
+                Navigator.pop(context);
+              },
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -6,7 +6,7 @@ part of 'theme_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$currentThemeHash() => r'6e85606accf2f8ff51510bf6b25cbdd9fd0748af';
+String _$currentThemeHash() => r'4aa302000bdabba09a9e7965265da6b55a298757';
 
 /// See also [currentTheme].
 @ProviderFor(currentTheme)

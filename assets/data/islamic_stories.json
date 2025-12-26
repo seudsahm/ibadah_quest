@@ -1,0 +1,68 @@
+[
+    {
+        "id": "story_patience_ayub",
+        "title": "The Patience of Prophet Ayyub (AS)",
+        "category": "prophets",
+        "age_group": "all",
+        "estimated_read_time": 3,
+        "xp_reward": 25,
+        "story": "Prophet Ayyub (Job) was known for his immense patience during severe trials. Allah tested him with loss of wealth, children, and health. Despite years of suffering, he never complained to anyone except Allah.\n\nWhen the hardship became intense, he called upon his Lord: 'Indeed, adversity has touched me, and You are the Most Merciful of the merciful.' (Quran 21:83)\n\nAllah restored his health, family, and wealth manifold. His story teaches us that patience in hardship brings immense reward.",
+        "lesson": "True patience (sabr) means trusting Allah's wisdom during trials and never losing hope in His mercy.",
+        "quran_reference": "Surah Al-Anbiya 21:83-84"
+    },
+    {
+        "id": "story_trust_ibrahim",
+        "title": "Prophet Ibrahim's Trust in Allah",
+        "category": "prophets",
+        "age_group": "all",
+        "estimated_read_time": 4,
+        "xp_reward": 30,
+        "story": "When Prophet Ibrahim (AS) was thrown into a massive fire by his people, the angels asked Allah for permission to help him. But Ibrahim's trust in Allah was complete.\n\nAs he was catapulted into the flames, Jibreel (AS) appeared and asked if he needed help. Ibrahim replied: 'From you, no. My affair is with Allah alone.'\n\nAllah commanded: 'O fire, be coolness and safety upon Ibrahim.' (Quran 21:69)\n\nThe fire became a garden of peace, and Ibrahim emerged unharmed.",
+        "lesson": "Complete trust in Allah (tawakkul) brings protection and peace even in the most difficult situations.",
+        "quran_reference": "Surah Al-Anbiya 21:68-69"
+    },
+    {
+        "id": "story_honesty_commerce",
+        "title": "The Honest Merchant",
+        "category": "companions",
+        "age_group": "children",
+        "estimated_read_time": 2,
+        "xp_reward": 15,
+        "story": "A merchant came to sell dates. A companion noticed his dates were wet at the bottom, which he had hidden. The Prophet ﷺ asked why.\n\nThe merchant admitted he mixed wet dates with dry ones to make more profit. The Prophet ﷺ said: 'He who deceives us is not one of us.' (Muslim)\n\nFrom that day, the merchant became known throughout Medina for his honesty.",
+        "lesson": "Honesty in business and all dealings is essential for a believer, even if it seems less profitable.",
+        "hadith_reference": "Sahih Muslim"
+    },
+    {
+        "id": "story_kindness_animals",
+        "title": "The Woman and the Cat",
+        "category": "hadith_stories",
+        "age_group": "children",
+        "estimated_read_time": 2,
+        "xp_reward": 15,
+        "story": "The Prophet ﷺ told of a woman who entered Hellfire because of a cat. She had locked it up, neither feeding it nor letting it eat from the insects of the earth.\n\nAnother woman entered Paradise for giving water to a thirsty dog from a well, using her shoe to bring up the water.\n\nThe companions asked: 'O Messenger of Allah, is there reward for us in serving animals?' He replied: 'There is reward for serving any living being.'",
+        "lesson": "Kindness to all of Allah's creatures, including animals, is rewarded, while cruelty is punished.",
+        "hadith_reference": "Bukhari & Muslim"
+    },
+    {
+        "id": "story_forgiveness_uhud",
+        "title": "Forgiveness at Uhud",
+        "category": "seerah",
+        "age_group": "all",
+        "estimated_read_time": 3,
+        "xp_reward": 20,
+        "story": "At the Battle of Uhud, the Prophet ﷺ was severely injured. His tooth was broken, his face was bleeding, and rumors spread that he had been killed.\n\nThe companions were devastated and some wanted revenge. But when Allah's verse came: 'You have no decision in the matter' (3:128), the Prophet ﷺ instead prayed for his enemies: 'O Allah, forgive my people for they do not know.'\n\nEven in extreme pain and betrayal, he chose forgiveness over vengeance.",
+        "lesson": "True strength lies in forgiveness. The Prophet ﷺ showed us that responding to harm with prayer and compassion is the higher path.",
+        "quran_reference": "Surah Aal-Imran 3:128"
+    },
+    {
+        "id": "story_charity_dates",
+        "title": "The Value of a Single Date",
+        "category": "charity",
+        "age_group": "children",
+        "estimated_read_time": 2,
+        "xp_reward": 15,
+        "story": "The Prophet ﷺ said: 'Protect yourselves from the Fire even if with half a date.' (Bukhari)\n\nOnce, a poor woman came with her two daughters. Aisha (RA) had only three dates. She gave each daughter one, and the mother was about to eat hers when both daughters looked at her hungrily.\n\nThe mother split her single date between them. When the Prophet ﷺ heard this, he said that woman had earned Paradise for her sacrifice.",
+        "lesson": "No act of charity is too small. Allah values the intention and sacrifice behind the giving.",
+        "hadith_reference": "Bukhari & Muslim"
+    }
+]

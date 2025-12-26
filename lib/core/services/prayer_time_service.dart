@@ -85,3 +85,49 @@ class NextPrayerInfo {
     required this.isTomorrow,
   });
 }
+
+/// Individual prayer time data
+class PrayerTimeData {
+  final String name;
+  final Prayer prayer;
+  final DateTime time;
+  final bool isCurrent;
+  final bool isPassed;
+
+  PrayerTimeData({
+    required this.name,
+    required this.prayer,
+    required this.time,
+    required this.isCurrent,
+    required this.isPassed,
+  });
+}
+
+/// Provider for all prayer times with status
+@riverpod
+Future<List<PrayerTimeData>> allPrayerTimes(AllPrayerTimesRef ref) async {
+  final location =
+      await ref.read(locationServiceProvider.notifier).determinePosition();
+  final service = ref.read(prayerTimeServiceProvider.notifier);
+  final times = await service.calculatePrayerTimes(location);
+  final now = DateTime.now();
+  final current = times.currentPrayer();
+
+  final prayers = [
+    (Prayer.fajr, 'Fajr', times.fajr),
+    (Prayer.dhuhr, 'Dhuhr', times.dhuhr),
+    (Prayer.asr, 'Asr', times.asr),
+    (Prayer.maghrib, 'Maghrib', times.maghrib),
+    (Prayer.isha, 'Isha', times.isha),
+  ];
+
+  return prayers.map((p) {
+    return PrayerTimeData(
+      name: p.$2,
+      prayer: p.$1,
+      time: p.$3,
+      isCurrent: p.$1 == current,
+      isPassed: p.$3.isBefore(now) && p.$1 != current,
+    );
+  }).toList();
+}

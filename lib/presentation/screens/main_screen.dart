@@ -1,18 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ibadah_quest/features/dhikr/presentation/screens/tasbeeh_screen.dart';
 import 'package:ibadah_quest/features/gamification/presentation/screens/garden_screen.dart';
 import 'package:ibadah_quest/features/gamification/presentation/screens/home_screen.dart';
 import 'package:ibadah_quest/features/gamification/presentation/screens/profile_screen.dart';
 import 'package:ibadah_quest/features/quests/presentation/screens/quest_log_screen.dart';
+import 'package:ibadah_quest/core/services/audio_service.dart';
+import 'package:ibadah_quest/features/quests/logic/quest_controller.dart';
 
-class MainScreen extends StatefulWidget {
+class MainScreen extends ConsumerStatefulWidget {
   const MainScreen({super.key});
 
   @override
-  State<MainScreen> createState() => _MainScreenState();
+  ConsumerState<MainScreen> createState() => _MainScreenState();
 }
 
-class _MainScreenState extends State<MainScreen> {
+class _MainScreenState extends ConsumerState<MainScreen> {
   int _currentIndex = 0;
 
   final List<Widget> _screens = [
@@ -25,6 +28,10 @@ class _MainScreenState extends State<MainScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Initialize/Watch Background Services
+    ref.watch(audioServiceProvider); // Ensures audio plays
+    ref.watch(questControllerProvider); // Ensures dynamic quests are injected
+
     return Scaffold(
       body: _screens[_currentIndex],
       bottomNavigationBar: BottomNavigationBar(

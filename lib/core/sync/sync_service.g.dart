@@ -6,7 +6,7 @@ part of 'sync_service.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$syncServiceHash() => r'39dbae55a87521ee5a09839c93fa9d9b4c312ea3';
+String _$syncServiceHash() => r'0225d0c98f686f0cc4a6409426d6ae30ea8dac14';
 
 /// Service to synchronize local Isar data with Supabase.
 /// Implements a Last-Write-Wins (LWW) conflict resolution strategy.

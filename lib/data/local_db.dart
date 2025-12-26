@@ -7,6 +7,8 @@ import 'package:ibadah_quest/features/quests/data/models/dua_entity.dart';
 import 'package:ibadah_quest/features/shop/data/models/reward_entity.dart';
 import 'package:ibadah_quest/features/shop/data/models/redemption_entity.dart';
 import 'package:ibadah_quest/features/social/data/models/duel_entity.dart';
+import 'package:ibadah_quest/features/quran/data/models/khitmah_settings.dart';
+import 'package:ibadah_quest/features/ramadan/data/models/taraweeh_log_entity.dart';
 import 'package:isar/isar.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -46,6 +48,8 @@ Future<Isar> _openIsar() async {
           RewardEntitySchema,
           RedemptionEntitySchema,
           DuelEntitySchema,
+          KhitmahSettingsSchema,
+          TaraweehLogEntitySchema,
         ],
         directory: dir.path,
         inspector: kDebugMode,

@@ -1,0 +1,124 @@
+[
+    {
+        "id": "mecca",
+        "name": "Mecca",
+        "arabic_name": "مكة المكرمة",
+        "description": "The holiest city in Islam, home to the Kaaba",
+        "primary_color": "#212121",
+        "secondary_color": "#FFD700",
+        "accent_color": "#FFFFFF",
+        "gradient_colors": [
+            "#1A1A2E",
+            "#16213E",
+            "#0F3460"
+        ],
+        "background_elements": [
+            "kaaba",
+            "minarets",
+            "stars",
+            "crescent"
+        ],
+        "ambient_sound": "tawaf_crowd",
+        "associated_seasons": [
+            "hajj",
+            "umrah",
+            "ramadan_last_10"
+        ]
+    },
+    {
+        "id": "medina",
+        "name": "Medina",
+        "arabic_name": "المدينة المنورة",
+        "description": "The City of Light, home of the Prophet's Mosque",
+        "primary_color": "#1B5E20",
+        "secondary_color": "#C8E6C9",
+        "accent_color": "#FFFFFF",
+        "gradient_colors": [
+            "#0D3B0D",
+            "#1B5E20",
+            "#2E7D32"
+        ],
+        "background_elements": [
+            "green_dome",
+            "palm_trees",
+            "lanterns"
+        ],
+        "ambient_sound": "medina_peace",
+        "associated_seasons": [
+            "default",
+            "mawlid"
+        ]
+    },
+    {
+        "id": "alaqsa",
+        "name": "Al-Aqsa",
+        "arabic_name": "المسجد الأقصى",
+        "description": "The blessed mosque in Jerusalem",
+        "primary_color": "#1A237E",
+        "secondary_color": "#C5CAE9",
+        "accent_color": "#FFD700",
+        "gradient_colors": [
+            "#0D1037",
+            "#1A237E",
+            "#3949AB"
+        ],
+        "background_elements": [
+            "dome_of_rock",
+            "olive_trees",
+            "ancient_walls"
+        ],
+        "ambient_sound": "alaqsa_adhan",
+        "associated_seasons": [
+            "isra_miraj",
+            "default"
+        ]
+    },
+    {
+        "id": "arafah",
+        "name": "Mount Arafah",
+        "arabic_name": "جبل عرفة",
+        "description": "The mountain of mercy and standing",
+        "primary_color": "#5D4037",
+        "secondary_color": "#D7CCC8",
+        "accent_color": "#FFD700",
+        "gradient_colors": [
+            "#3E2723",
+            "#5D4037",
+            "#795548"
+        ],
+        "background_elements": [
+            "mountain",
+            "pilgrims",
+            "sky"
+        ],
+        "ambient_sound": "dua_crowd",
+        "associated_seasons": [
+            "arafah",
+            "hajj"
+        ]
+    },
+    {
+        "id": "mina",
+        "name": "Mina",
+        "arabic_name": "منى",
+        "description": "The tent city of Hajj",
+        "primary_color": "#FFFFFF",
+        "secondary_color": "#E0E0E0",
+        "accent_color": "#1565C0",
+        "gradient_colors": [
+            "#F5F5F5",
+            "#E0E0E0",
+            "#BDBDBD"
+        ],
+        "background_elements": [
+            "tents",
+            "jamarat",
+            "pilgrims"
+        ],
+        "ambient_sound": "takbir",
+        "associated_seasons": [
+            "hajj",
+            "tashreeq"
+        ]
+    }
+]
