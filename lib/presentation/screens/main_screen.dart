@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:ibadah_quest/features/dhikr/presentation/screens/tasbeeh_screen.dart';
+import 'package:ibadah_quest/features/dhikr/presentation/screens/adhkar_screen.dart';
 import 'package:ibadah_quest/features/gamification/presentation/screens/garden_screen.dart';
 import 'package:ibadah_quest/features/gamification/presentation/screens/home_screen.dart';
 import 'package:ibadah_quest/features/gamification/presentation/screens/profile_screen.dart';
@@ -20,7 +20,7 @@ class _MainScreenState extends ConsumerState<MainScreen> {
 
   final List<Widget> _screens = [
     const HomeScreen(),
-    const TasbeehScreen(),
+    const AdhkarScreen(),
     const QuestLogScreen(),
     const GardenScreen(),
     const ProfileScreen(),
@@ -44,7 +44,7 @@ class _MainScreenState extends ConsumerState<MainScreen> {
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
-              icon: Icon(Icons.fingerprint), label: 'Tasbeeh'),
+              icon: Icon(Icons.auto_stories), label: 'Adhkar'),
           BottomNavigationBarItem(icon: Icon(Icons.list_alt), label: 'Quests'),
           BottomNavigationBarItem(icon: Icon(Icons.eco), label: 'Garden'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),

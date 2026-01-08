@@ -6,7 +6,7 @@ part of 'initialization_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$initializationHash() => r'85d2b50e9ff682d28c2be7087c2e7ad0040d7a1a';
+String _$initializationHash() => r'ffb00e63e4cb72f7c63f15f09209e73811d3b28b';
 
 /// See also [initialization].
 @ProviderFor(initialization)

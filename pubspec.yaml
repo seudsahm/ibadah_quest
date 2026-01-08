@@ -35,6 +35,11 @@ dependencies:
   path_provider: ^2.1.2
   shared_preferences: ^2.2.2
 
+  # High Performance DB
+  drift: ^2.14.0
+  sqlite3_flutter_libs: ^0.5.18
+  path: ^1.8.3
+
   # Data Classes & JSON
   freezed_annotation: ^2.4.1
   json_annotation: ^4.8.1
@@ -62,6 +67,12 @@ dependencies:
   just_audio: ^0.10.5
   pdf: ^3.11.3
   share_plus: ^12.0.1
+  quran: ^1.2.9
+  google_fonts: ^6.3.3
+  scrollable_positioned_list: ^0.3.8
+  dio: ^5.9.0
+  archive: ^4.0.7
+  flutter_compass: ^0.8.0
 
 dev_dependencies:
   flutter_test:
@@ -74,6 +85,7 @@ dev_dependencies:
   freezed: ^2.4.7
   json_serializable: ^6.7.1
   mockito: ^5.4.4
+  drift_dev: ^2.14.0
 
 # The following section is specific to Flutter packages.
 flutter:

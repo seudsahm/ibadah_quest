@@ -6,7 +6,7 @@ part of 'story_service.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$storyServiceHash() => r'88b23e625f4883ea3a96c8aeff6bfe75e05924c6';
+String _$storyServiceHash() => r'c8869437fb2d45907306fc5efa143b972cee84ba';
 
 /// See also [StoryService].
 @ProviderFor(StoryService)

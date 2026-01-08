@@ -182,7 +182,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   GestureDetector(
                     onTap: () => Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (_) => const DuaScreen()),
+                      MaterialPageRoute(
+                          builder: (_) => const DuaLibraryScreen()),
                     ),
                     child: GlassCard(
                       padding: const EdgeInsets.symmetric(

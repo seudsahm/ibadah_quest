@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:ibadah_quest/presentation/navigation/main_navigation_shell.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ibadah_quest/core/providers/initialization_provider.dart';
 import 'package:ibadah_quest/core/providers/theme_provider.dart';
 import 'package:ibadah_quest/core/sync/supabase_client_provider.dart';
 import 'package:ibadah_quest/features/family/presentation/screens/onboarding_screen.dart';
-import 'package:ibadah_quest/presentation/screens/main_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() async {
@@ -26,26 +26,38 @@ class MyApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final init = ref.watch(initializationProvider);
     final themeData = ref.watch(currentThemeProvider);
 
     return MaterialApp(
       title: 'Ibadah Quest',
       theme: themeData,
-      home: init.when(
-        data: (needsOnboarding) {
-          if (needsOnboarding) {
-            return const OnboardingScreen();
-          }
-          return const MainScreen();
-        },
-        loading: () => const Scaffold(
-          backgroundColor: Color(0xFF1A1A2E),
-          body: Center(child: CircularProgressIndicator()),
-        ),
-        error: (e, stack) => Scaffold(
-          body: Center(child: Text('Initialization Error: $e')),
-        ),
+      home: const AppRoot(), // No forced download, go directly to app
+    );
+  }
+}
+
+/// The actual application shell that runs after assets are confirmed.
+class AppRoot extends ConsumerWidget {
+  const AppRoot({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final init = ref.watch(initializationProvider);
+
+    return init.when(
+      data: (needsOnboarding) {
+        if (needsOnboarding) {
+          return const OnboardingScreen();
+        }
+        // ACTIVATED: The Eternal Ascension UI Shell
+        return const MainNavigationShell();
+      },
+      loading: () => const Scaffold(
+        backgroundColor: Color(0xFF1E1E2C),
+        body: Center(child: CircularProgressIndicator()),
+      ),
+      error: (e, stack) => Scaffold(
+        body: Center(child: Text('Initialization Error: $e')),
       ),
     );
   }

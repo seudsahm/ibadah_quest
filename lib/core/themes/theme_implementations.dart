@@ -1,41 +1,60 @@
 import 'package:flutter/material.dart';
 import 'package:ibadah_quest/core/themes/app_theme.dart';
 
+import 'package:ibadah_quest/core/theme/eternal_ascension/living_parchment_theme.dart';
+import 'package:ibadah_quest/core/theme/eternal_ascension/noor_palette.dart';
+
 class DefaultTheme implements AppTheme {
   @override
-  String get name => 'Default';
+  String get name => 'Eternal Ascension';
 
   @override
-  Color get primaryColor => const Color(0xFF2E7D32); // Green
+  Color get primaryColor => NoorPalette.emeraldInk;
 
   @override
-  Color get accentColor => const Color(0xFFFFD54F); // Gold
+  Color get accentColor => NoorPalette.divineGold;
 
   @override
-  String get fontFamily => 'Roboto';
+  String get fontFamily => 'Amiri';
 
   @override
   ThemeAssets get assets => const ThemeAssets(
-        backgroundImage: 'assets/images/bg_nature.png',
-        logo: 'assets/images/logo_default.png',
+        backgroundImage:
+            'assets/images/bg_parchment.png', // Update if available
+        logo: 'assets/images/logo_gold.png',
       );
 
   @override
   ThemeSounds get sounds => const ThemeSounds(
         ambientLoop: 'assets/audio/nature_loop.mp3',
-        completionSound: 'assets/audio/ding.mp3',
+        completionSound: 'assets/audio/soft_chime.mp3',
       );
+
   @override
-  ThemeData get themeData => ThemeData(
-        brightness: Brightness.dark,
-        primaryColor: primaryColor,
-        scaffoldBackgroundColor: const Color(0xFF1E1E2C), // Dark Blue Grey
-        colorScheme: ColorScheme.dark(
-          primary: primaryColor,
-          secondary: accentColor,
-        ),
-        useMaterial3: true,
-      );
+  ThemeData get themeData {
+    final parchmentTheme = LivingParchmentTheme.day();
+    return ThemeData(
+      brightness: Brightness.light,
+      primaryColor: primaryColor,
+      scaffoldBackgroundColor: parchmentTheme.marginColor,
+      fontFamily: fontFamily,
+      colorScheme: ColorScheme.light(
+        primary: primaryColor,
+        secondary: accentColor,
+        surface: parchmentTheme.marginColor,
+        onSurface: parchmentTheme.inkColor,
+      ),
+      useMaterial3: true,
+      extensions: [parchmentTheme],
+      appBarTheme: AppBarTheme(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        iconTheme: IconThemeData(color: parchmentTheme.inkColor),
+        titleTextStyle: parchmentTheme.hadithTextStyle
+            .copyWith(color: parchmentTheme.inkColor),
+      ),
+    );
+  }
 }
 
 class RamadanTheme implements AppTheme {

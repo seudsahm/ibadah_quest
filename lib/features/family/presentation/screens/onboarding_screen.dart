@@ -1,12 +1,10 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:ibadah_quest/core/theme/eternal_ascension/noor_palette.dart';
 import 'package:ibadah_quest/data/local_db.dart';
 import 'package:ibadah_quest/features/gamification/data/models/user_entity.dart';
-import 'package:ibadah_quest/presentation/screens/main_screen.dart';
-import 'package:ibadah_quest/presentation/theme/app_styles.dart';
-import 'package:ibadah_quest/presentation/widgets/glass_card.dart';
-import 'package:ibadah_quest/config/app_constants.dart';
+import 'package:ibadah_quest/presentation/navigation/main_navigation_shell.dart';
 import 'package:ibadah_quest/core/sync/sync_service.dart';
 import 'package:uuid/uuid.dart';
 
@@ -16,63 +14,77 @@ class OnboardingScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      body: Stack(
-        children: [
-          // Background
-          Container(
-            decoration: const BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage('assets/images/backgrounds/default.png'),
-                fit: BoxFit.cover,
+      backgroundColor: const Color(0xFFF8FAFC), // Slate 50
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Spacer(),
+              // Branding
+              Center(
+                child: Container(
+                  padding: const EdgeInsets.all(24),
+                  decoration: BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                            color: NoorPalette.emeraldInk.withOpacity(0.1),
+                            blurRadius: 20,
+                            spreadRadius: 5)
+                      ]),
+                  child: Icon(Icons.mosque,
+                      size: 80, color: NoorPalette.emeraldInk),
+                ),
               ),
-            ),
-          ),
-
-          // Content
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.all(24.0),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.mosque, size: 80, color: Colors.white),
-                  const SizedBox(height: 24),
-                  const Text(
-                    'Welcome to Ibadah Quest',
-                    style: AppStyles.h1,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Begin your journey towards Jannah.',
-                    style: AppStyles.body,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 64),
-
-                  // Parent Option
-                  _RoleButton(
-                    icon: Icons.shield,
-                    title: 'Create Family',
-                    subtitle: 'I am a Parent',
-                    color: Colors.amber,
-                    onTap: () => _createFamily(context, ref),
-                  ),
-                  const SizedBox(height: 16),
-
-                  // Child Option
-                  _RoleButton(
-                    icon: Icons.child_care,
-                    title: 'Join Family',
-                    subtitle: 'I am a Child',
-                    color: Colors.cyanAccent,
-                    onTap: () => _showJoinDialog(context, ref),
-                  ),
-                ],
+              const SizedBox(height: 32),
+              Text(
+                'Ibadah Quest',
+                style: GoogleFonts.amiri(
+                    fontSize: 40,
+                    fontWeight: FontWeight.bold,
+                    color: NoorPalette.emeraldInk),
+                textAlign: TextAlign.center,
               ),
-            ),
+              const SizedBox(height: 8),
+              Text(
+                'Begin your journey towards Jannah.',
+                style: GoogleFonts.outfit(
+                    fontSize: 16, color: Colors.grey.shade600),
+                textAlign: TextAlign.center,
+              ),
+              const Spacer(),
+
+              // Parent Option
+              _RoleCard(
+                icon: Icons.shield_outlined,
+                title: 'Guardian (Parent)',
+                subtitle: 'Create a new family & manage children',
+                color: NoorPalette.divineGold,
+                onTap: () => _createFamily(context, ref),
+              ),
+              const SizedBox(height: 16),
+
+              // Child Option
+              _RoleCard(
+                icon: Icons.child_care,
+                title: 'Seeker (Child)',
+                subtitle: 'Join an existing family with a code',
+                color: const Color(0xFF0EA5E9), // Sky Blue
+                onTap: () => _showJoinDialog(context, ref),
+              ),
+
+              const Spacer(),
+              Text("Bismillah",
+                  style: GoogleFonts.amiri(color: Colors.grey.shade400),
+                  textAlign: TextAlign.center),
+              const SizedBox(height: 20),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -93,18 +105,16 @@ class OnboardingScreen extends ConsumerWidget {
       await db.userEntitys.put(parent);
     });
 
-    // Ensure family is created in cloud so child can find it
     try {
       await ref.read(syncServiceProvider.notifier).pushUsers();
     } catch (e) {
       debugPrint('Initial Cloud Sync failed: $e');
-      // We continue anyway, hoping sync happens later or user retries
     }
 
     if (context.mounted) {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => const MainScreen()),
+        MaterialPageRoute(builder: (_) => const MainNavigationShell()),
       );
     }
   }
@@ -114,42 +124,56 @@ class OnboardingScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: Colors.indigo.shade900,
-        title: const Text('Join Family', style: AppStyles.h2),
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: Text('Join Family',
+            style: GoogleFonts.outfit(
+                fontWeight: FontWeight.bold, color: NoorPalette.emeraldInk)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Enter the Invite Code from the Parent device to retrieve your profile.',
-              style: AppStyles.body,
+            Text(
+              'Enter the Invite Code from the Parent device.',
+              style: GoogleFonts.outfit(color: Colors.grey.shade600),
             ),
             const SizedBox(height: 16),
             TextField(
               controller: controller,
-              decoration: const InputDecoration(
+              style: GoogleFonts.outfit(
+                  color: Colors.black,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 2),
+              decoration: InputDecoration(
                 filled: true,
-                fillColor: Colors.black26,
-                hintText: 'Enter 6-digit Code',
-                hintStyle: TextStyle(color: Colors.white54),
-                border: OutlineInputBorder(),
+                fillColor: Colors.grey.shade50,
+                hintText: 'CODE',
+                hintStyle: GoogleFonts.outfit(color: Colors.grey.shade400),
+                border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none),
               ),
-              style: const TextStyle(color: Colors.white),
             ),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child:
+                Text('Cancel', style: GoogleFonts.outfit(color: Colors.grey)),
           ),
           ElevatedButton(
+            style: ElevatedButton.styleFrom(
+                backgroundColor: NoorPalette.emeraldInk,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10))),
             onPressed: () async {
               Navigator.pop(context); // Close input dialog
               final code = controller.text.trim().toUpperCase();
               if (code.length < 6) return;
               await _handleJoinFamily(context, ref, code);
             },
-            child: const Text('Join'),
+            child: Text('Join', style: GoogleFonts.outfit(color: Colors.white)),
           ),
         ],
       ),
@@ -158,51 +182,41 @@ class OnboardingScreen extends ConsumerWidget {
 
   Future<void> _handleJoinFamily(
       BuildContext context, WidgetRef ref, String code) async {
-    // Capture navigator early before async gap
     final navigator = Navigator.of(context);
     final scaffoldMessenger = ScaffoldMessenger.of(context);
 
-    // Show Loading
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (_) => const Center(child: CircularProgressIndicator()),
+      builder: (_) => const Center(
+          child: CircularProgressIndicator(color: NoorPalette.emeraldInk)),
     );
 
     try {
-      debugPrint('OnboardingScreen: Starting join family with code: $code');
       final syncService = ref.read(syncServiceProvider.notifier);
-
-      // 1. Find Family ID
       final familyId = await syncService.findFamilyByCode(code);
+
       if (familyId == null) {
         navigator.pop(); // Hide loading
-        scaffoldMessenger.showSnackBar(
-            const SnackBar(content: Text('Invalid Invite Code.')));
+        scaffoldMessenger.showSnackBar(SnackBar(
+            content:
+                Text('Invalid Invite Code.', style: GoogleFonts.outfit())));
         return;
       }
 
-      // 2. Fetch ONLY child accounts (not parent)
-      debugPrint('OnboardingScreen: Fetching child accounts...');
       final children = await syncService.fetchChildAccounts(familyId);
-
-      // Hide loading dialog
-      navigator.pop();
+      navigator.pop(); // Hide loading
 
       if (children.isEmpty) {
-        scaffoldMessenger.showSnackBar(const SnackBar(
-            content: Text('No child accounts found in this family.')));
+        scaffoldMessenger.showSnackBar(SnackBar(
+            content: Text('No child accounts found in this family.',
+                style: GoogleFonts.outfit())));
         return;
       }
 
-      // 3. Show child selection dialog with PIN verification
-      // Use navigator.context instead of the stale context
-      debugPrint(
-          'OnboardingScreen: Showing child selection dialog for ${children.length} children');
       await _showChildSelectionDialog(
           navigator.context, ref, children, syncService, navigator);
     } catch (e) {
-      debugPrint('OnboardingScreen: Error: $e');
       try {
         navigator.pop();
       } catch (_) {}
@@ -217,41 +231,41 @@ class OnboardingScreen extends ConsumerWidget {
     SyncService syncService,
     NavigatorState navigator,
   ) async {
-    debugPrint('_showChildSelectionDialog: children.length=${children.length}');
     showDialog(
       context: context,
       barrierDismissible: true,
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: Colors.indigo.shade900,
-        title: const Text('Who are you?', style: AppStyles.h2),
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: Text('Who are you?',
+            style: GoogleFonts.outfit(
+                fontWeight: FontWeight.bold, color: NoorPalette.emeraldInk)),
         content: SizedBox(
           width: double.maxFinite,
-          child: ListView.builder(
+          child: ListView.separated(
             shrinkWrap: true,
             itemCount: children.length,
+            separatorBuilder: (ctx, i) => const Divider(),
             itemBuilder: (context, index) {
               final child = children[index];
               return ListTile(
                 leading: CircleAvatar(
-                  backgroundColor: Colors.amber.shade700,
+                  backgroundColor: Colors.blue.shade50,
                   child: Text(
                     (child['name'] as String? ?? '?')[0].toUpperCase(),
-                    style: const TextStyle(
-                        color: Colors.white, fontWeight: FontWeight.bold),
+                    style: GoogleFonts.amiri(
+                        color: Colors.blue.shade800,
+                        fontWeight: FontWeight.bold),
                   ),
                 ),
-                title: Text(child['name'] ?? 'Unknown', style: AppStyles.body),
-                subtitle: const Text('Tap to verify with PIN',
-                    style: AppStyles.caption),
+                title: Text(child['name'] ?? 'Unknown',
+                    style: GoogleFonts.outfit(fontWeight: FontWeight.bold)),
+                subtitle: Text('Tap to verify',
+                    style:
+                        GoogleFonts.outfit(fontSize: 12, color: Colors.grey)),
                 onTap: () {
-                  debugPrint('Child tapped: ${child['name']}');
                   _showPinVerificationDialog(
-                    dialogContext,
-                    ref,
-                    child,
-                    syncService,
-                    navigator,
-                  );
+                      dialogContext, ref, child, syncService, navigator);
                 },
               );
             },
@@ -261,7 +275,7 @@ class OnboardingScreen extends ConsumerWidget {
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
             child:
-                const Text('Cancel', style: TextStyle(color: Colors.white70)),
+                Text('Cancel', style: GoogleFonts.outfit(color: Colors.grey)),
           ),
         ],
       ),
@@ -275,26 +289,24 @@ class OnboardingScreen extends ConsumerWidget {
     SyncService syncService,
     NavigatorState navigator,
   ) async {
-    debugPrint('_showPinVerificationDialog: Opening for ${childData['name']}');
     final pinController = TextEditingController();
     final childName = childData['name'] ?? 'Child';
     final storedPin = childData['hashed_pin'] as String?;
-    debugPrint('_showPinVerificationDialog: storedPin=$storedPin');
 
     showDialog(
       context: context,
       barrierDismissible: false,
       builder: (pinContext) => AlertDialog(
-        backgroundColor: Colors.indigo.shade900,
-        title: Text('Enter PIN for $childName', style: AppStyles.h2),
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: Text('Enter PIN for $childName',
+            style: GoogleFonts.outfit(fontWeight: FontWeight.bold)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
-              'Ask your parent for your special PIN to log in.',
-              style: AppStyles.body,
-              textAlign: TextAlign.center,
-            ),
+            Text('Ask your parent for your special PIN.',
+                style: GoogleFonts.outfit(color: Colors.grey),
+                textAlign: TextAlign.center),
             const SizedBox(height: 16),
             TextField(
               controller: pinController,
@@ -302,21 +314,16 @@ class OnboardingScreen extends ConsumerWidget {
               obscureText: true,
               maxLength: 4,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                  color: Colors.white, fontSize: 24, letterSpacing: 8),
+              style: GoogleFonts.outfit(
+                  fontSize: 24, letterSpacing: 8, fontWeight: FontWeight.bold),
               decoration: InputDecoration(
                 hintText: '••••',
-                hintStyle: TextStyle(color: Colors.white38),
-                border:
-                    OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: Colors.white24),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.amber.shade700),
-                ),
+                hintStyle: const TextStyle(color: Colors.grey),
+                filled: true,
+                fillColor: Colors.grey.shade50,
+                border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none),
                 counterText: '',
               ),
             ),
@@ -326,40 +333,27 @@ class OnboardingScreen extends ConsumerWidget {
           TextButton(
             onPressed: () => Navigator.pop(pinContext),
             child:
-                const Text('Cancel', style: TextStyle(color: Colors.white70)),
+                Text('Cancel', style: GoogleFonts.outfit(color: Colors.grey)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.amber.shade700),
+                backgroundColor: NoorPalette.emeraldInk),
             onPressed: () async {
               final enteredPin = pinController.text.trim();
-              debugPrint('PIN Verify: entered=$enteredPin, stored=$storedPin');
-
-              // Verify PIN (simple comparison for now - should use hash in production)
-              if (storedPin == null || storedPin.isEmpty) {
-                // No PIN set - allow access (parent should set PINs)
-                debugPrint('PIN Verify: No PIN set, allowing access');
-                Navigator.pop(pinContext); // Close PIN dialog
-                Navigator.pop(context); // Close selection dialog
-                await _activateAndNavigate(syncService, childData, navigator);
-              } else if (enteredPin == storedPin) {
-                // PIN matches!
-                debugPrint('PIN Verify: PIN matches! Navigating...');
+              if (storedPin == null ||
+                  storedPin.isEmpty ||
+                  enteredPin == storedPin) {
                 Navigator.pop(pinContext);
                 Navigator.pop(context);
                 await _activateAndNavigate(syncService, childData, navigator);
               } else {
-                // Wrong PIN
-                debugPrint('PIN Verify: Wrong PIN');
-                ScaffoldMessenger.of(pinContext).showSnackBar(
-                  const SnackBar(
+                ScaffoldMessenger.of(pinContext).showSnackBar(const SnackBar(
                     content: Text('Wrong PIN. Ask your parent for help.'),
-                    backgroundColor: Colors.red,
-                  ),
-                );
+                    backgroundColor: Colors.red));
               }
             },
-            child: const Text('Verify'),
+            child:
+                Text('Verify', style: GoogleFonts.outfit(color: Colors.white)),
           ),
         ],
       ),
@@ -371,30 +365,22 @@ class OnboardingScreen extends ConsumerWidget {
     Map<String, dynamic> childData,
     NavigatorState navigator,
   ) async {
-    debugPrint(
-        '_activateAndNavigate: Starting activation for ${childData['name']}');
     final user = await syncService.activateChildAccount(childData);
-    debugPrint(
-        '_activateAndNavigate: activateChildAccount returned user=${user?.name}');
     if (user != null) {
-      debugPrint('_activateAndNavigate: Navigating to MainScreen...');
       navigator.pushReplacement(
-        MaterialPageRoute(builder: (_) => const MainScreen()),
-      );
-    } else {
-      debugPrint('_activateAndNavigate: User is null, navigation skipped!');
+          MaterialPageRoute(builder: (_) => const MainNavigationShell()));
     }
   }
 }
 
-class _RoleButton extends StatelessWidget {
+class _RoleCard extends StatelessWidget {
   final IconData icon;
   final String title;
   final String subtitle;
   final Color color;
   final VoidCallback onTap;
 
-  const _RoleButton({
+  const _RoleCard({
     required this.icon,
     required this.title,
     required this.subtitle,
@@ -404,23 +390,46 @@ class _RoleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return InkWell(
       onTap: onTap,
-      child: GlassCard(
-        padding: const EdgeInsets.all(20),
+      child: Container(
+        padding: const EdgeInsets.all(24),
+        decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: [
+              BoxShadow(
+                  color: Colors.grey.withOpacity(0.08),
+                  blurRadius: 15,
+                  offset: const Offset(0, 5))
+            ],
+            border: Border.all(color: color.withOpacity(0.3), width: 1.5)),
         child: Row(
           children: [
-            Icon(icon, size: 40, color: color),
-            const SizedBox(width: 16),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: AppStyles.h2.copyWith(color: color)),
-                Text(subtitle, style: AppStyles.caption),
-              ],
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                  color: color.withOpacity(0.1), shape: BoxShape.circle),
+              child: Icon(icon, size: 32, color: color),
             ),
-            const Spacer(),
-            Icon(Icons.chevron_right, color: color),
+            const SizedBox(width: 20),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title,
+                      style: GoogleFonts.outfit(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: const Color(0xFF1E293B))),
+                  const SizedBox(height: 4),
+                  Text(subtitle,
+                      style: GoogleFonts.outfit(
+                          fontSize: 12, color: Colors.grey.shade500)),
+                ],
+              ),
+            ),
+            Icon(Icons.chevron_right, color: Colors.grey.shade400),
           ],
         ),
       ),

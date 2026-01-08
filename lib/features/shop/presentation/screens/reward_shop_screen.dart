@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:ibadah_quest/core/theme/eternal_ascension/noor_palette.dart';
 import 'package:ibadah_quest/core/sync/sync_service.dart';
 import 'package:ibadah_quest/features/gamification/providers/user_provider.dart';
 import 'package:ibadah_quest/features/shop/logic/reward_service.dart';
-import 'package:ibadah_quest/presentation/theme/app_dimens.dart';
-import 'package:ibadah_quest/presentation/theme/app_styles.dart';
-import 'package:ibadah_quest/presentation/widgets/glass_card.dart';
 
 class RewardShopScreen extends ConsumerWidget {
   const RewardShopScreen({super.key});
@@ -15,41 +14,42 @@ class RewardShopScreen extends ConsumerWidget {
     final userAsync = ref.watch(userStreamProvider);
     final rewardsAsync = ref.watch(rewardServiceProvider);
 
-    // Trigger sync when entering the shop
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(syncServiceProvider.notifier).syncShopData();
     });
 
     return Scaffold(
-      backgroundColor: Colors.transparent, // Assumes background from MainLayout
+      backgroundColor: const Color(0xFFF8FAFC),
       appBar: AppBar(
-        title: const Text('Reward Shop', style: AppStyles.h2),
+        title: Text('Reward Shop',
+            style: GoogleFonts.outfit(
+                fontWeight: FontWeight.bold, color: const Color(0xFF1E293B))),
         backgroundColor: Colors.transparent,
         elevation: 0,
+        iconTheme: const IconThemeData(color: Color(0xFF1E293B)),
         actions: [
-          // Balance Display
           Padding(
             padding: const EdgeInsets.only(right: 16.0),
-            child: Center(
-              child: GlassCard(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                child: Row(
-                  children: [
-                    const Icon(Icons.monetization_on,
-                        color: Colors.amber, size: 20),
-                    const SizedBox(width: 8),
-                    userAsync.when(
-                      data: (user) => Text('${user?.coins ?? 0}',
-                          style: AppStyles.h3.copyWith(color: Colors.amber)),
-                      loading: () => const SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2)),
-                      error: (_, __) => const Text('0'),
-                    ),
-                  ],
-                ),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: Colors.grey.shade200)),
+              child: Row(
+                children: [
+                  const Icon(Icons.monetization_on,
+                      color: NoorPalette.divineGold, size: 20),
+                  const SizedBox(width: 8),
+                  userAsync.when(
+                    data: (user) => Text('${user?.coins ?? 0}',
+                        style: GoogleFonts.outfit(
+                            fontWeight: FontWeight.bold,
+                            color: const Color(0xFF1E293B))),
+                    loading: () => const SizedBox.shrink(),
+                    error: (_, __) => const Text('0'),
+                  ),
+                ],
               ),
             ),
           ),
@@ -58,48 +58,64 @@ class RewardShopScreen extends ConsumerWidget {
       body: rewardsAsync.when(
         data: (rewards) {
           if (rewards.isEmpty) {
-            return const Center(
+            return Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.storefront, size: 64, color: Colors.white24),
-                  SizedBox(height: 16),
-                  Text('No rewards available yet!', style: AppStyles.body),
-                  Text('Ask your parents to add some.',
-                      style: AppStyles.caption),
+                  Container(
+                    padding: const EdgeInsets.all(24),
+                    decoration: BoxDecoration(
+                        color: Colors.grey.shade100, shape: BoxShape.circle),
+                    child: Icon(Icons.storefront,
+                        size: 48, color: Colors.grey.shade400),
+                  ),
+                  const SizedBox(height: 16),
+                  Text('Shelves seem empty...',
+                      style: GoogleFonts.outfit(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: const Color(0xFF1E293B))),
+                  Text('Ask your parents to add items!',
+                      style: GoogleFonts.outfit(color: Colors.grey)),
                 ],
               ),
             );
           }
           return GridView.builder(
-            padding: const EdgeInsets.all(AppDimens.p16),
+            padding: const EdgeInsets.all(20),
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
               crossAxisSpacing: 16,
               mainAxisSpacing: 16,
-              childAspectRatio: 0.8,
+              childAspectRatio: 0.75,
             ),
             itemCount: rewards.length,
             itemBuilder: (context, index) {
               final reward = rewards[index];
-              return GlassCard(
-                padding: const EdgeInsets.all(12),
+              return Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: [
+                    BoxShadow(
+                        color: Colors.grey.withOpacity(0.08),
+                        blurRadius: 10,
+                        offset: const Offset(0, 5))
+                  ],
+                ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // Icon placeholder (could be asset or emoji)
-                    Text(
-                      reward.iconPath.isNotEmpty ? reward.iconPath : '🎁',
-                      style: const TextStyle(fontSize: 48),
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      reward.title,
-                      style: AppStyles.h3,
-                      textAlign: TextAlign.center,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                    Text(reward.iconPath.isNotEmpty ? reward.iconPath : '🎁',
+                        style: const TextStyle(fontSize: 48)),
+                    const SizedBox(height: 16),
+                    Text(reward.title,
+                        style: GoogleFonts.outfit(
+                            fontWeight: FontWeight.bold,
+                            color: const Color(0xFF1E293B)),
+                        textAlign: TextAlign.center,
+                        maxLines: 2),
                     const Spacer(),
                     Consumer(
                       builder: (context, ref, child) {
@@ -111,15 +127,19 @@ class RewardShopScreen extends ConsumerWidget {
                           width: double.infinity,
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor:
-                                  canAfford ? Colors.indigoAccent : Colors.grey,
-                              foregroundColor: Colors.white,
-                            ),
+                                backgroundColor: canAfford
+                                    ? NoorPalette.emeraldInk
+                                    : Colors.grey.shade300,
+                                foregroundColor: Colors.white,
+                                elevation: 0,
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12))),
                             onPressed: canAfford
                                 ? () => _confirmRedemption(context, ref,
                                     reward.title, reward.cost, reward.id)
                                 : null,
-                            child: Text('${reward.cost} Coins'),
+                            child: Text('${reward.cost} Coins',
+                                style: GoogleFonts.outfit()),
                           ),
                         );
                       },
@@ -130,7 +150,8 @@ class RewardShopScreen extends ConsumerWidget {
             },
           );
         },
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const Center(
+            child: CircularProgressIndicator(color: NoorPalette.emeraldInk)),
         error: (err, stack) => Center(child: Text('Error: $err')),
       ),
     );
@@ -141,40 +162,41 @@ class RewardShopScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: Colors.indigo.shade900,
-        title: const Text('Redeem Reward?', style: AppStyles.h2),
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: Text('Redeem Reward?',
+            style: GoogleFonts.outfit(fontWeight: FontWeight.bold)),
         content: Text(
-          'Spend $cost coins for "$title"?\n\nYour parent will need to approve this.',
-          style: AppStyles.body,
-        ),
+            'Spend $cost coins for "$title"?\n\nYour parent will need to approve this.',
+            style: GoogleFonts.outfit()),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
+              onPressed: () => Navigator.pop(context),
+              child: Text('Cancel',
+                  style: GoogleFonts.outfit(color: Colors.grey))),
           ElevatedButton(
+            style: ElevatedButton.styleFrom(
+                backgroundColor: NoorPalette.emeraldInk),
             onPressed: () async {
-              Navigator.pop(context); // Close dialog
+              Navigator.pop(context);
               try {
                 await ref
                     .read(rewardServiceProvider.notifier)
                     .requestRedemption(rewardId);
                 if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                        content: Text(
-                            'Redemption Requested! Waiting for approval.')),
-                  );
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                      content: Text(
+                          'Redemption Requested! Waiting for approval.',
+                          style: GoogleFonts.outfit())));
                 }
               } catch (e) {
-                if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Error: $e')),
-                  );
-                }
+                if (context.mounted)
+                  ScaffoldMessenger.of(context)
+                      .showSnackBar(SnackBar(content: Text('Error: $e')));
               }
             },
-            child: const Text('Redeem'),
+            child:
+                Text('Redeem', style: GoogleFonts.outfit(color: Colors.white)),
           ),
         ],
       ),

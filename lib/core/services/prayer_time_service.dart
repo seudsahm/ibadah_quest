@@ -61,6 +61,7 @@ Future<NextPrayerInfo?> nextPrayerInfo(NextPrayerInfoRef ref) async {
       next: Prayer.fajr,
       nextTime: tomorrow.fajr,
       isTomorrow: true,
+      allTimes: tomorrow,
     );
   }
 
@@ -69,6 +70,7 @@ Future<NextPrayerInfo?> nextPrayerInfo(NextPrayerInfoRef ref) async {
     next: next,
     nextTime: today.timeForPrayer(next),
     isTomorrow: false,
+    allTimes: today,
   );
 }
 
@@ -77,12 +79,15 @@ class NextPrayerInfo {
   final Prayer next;
   final DateTime? nextTime;
   final bool isTomorrow;
+  // Expose full times for advanced widgets (like Fasting Tracker)
+  final PrayerTimes? allTimes;
 
   NextPrayerInfo({
     required this.current,
     required this.next,
     this.nextTime,
     required this.isTomorrow,
+    this.allTimes,
   });
 }
 

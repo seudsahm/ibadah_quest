@@ -1,6 +1,7 @@
 import 'package:ibadah_quest/data/local_db.dart';
 import 'package:ibadah_quest/features/family/logic/family_service.dart';
 import 'package:ibadah_quest/features/quran/data/models/khitmah_settings.dart';
+import 'package:ibadah_quest/features/quran/data/models/reading_session.dart';
 import 'package:isar/isar.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -24,8 +25,8 @@ class KhitmahController extends _$KhitmahController {
       settings = KhitmahSettings()
         ..userId = user.id
         ..targetCompletions = 1
-        ..currentPagesRead = 0
-        ..startDate = DateTime.now(); // Assume starting now or Ramadan 1st
+        ..currentPagesRead = 0; // Legacy field
+      // lastReadSurah/Ayah initialized to 1
 
       await db.writeTxn(() async {
         await db.khitmahSettings.put(settings!);
@@ -35,57 +36,24 @@ class KhitmahController extends _$KhitmahController {
     return settings;
   }
 
-  Future<void> setCompletions(int completions) async {
+  // Live-Sync: Updates the user's position as they scroll
+  Future<void> updatePosition(int surah, int ayah) async {
     final db = await ref.read(localDbProvider.future);
     final current = state.value;
     if (current == null) return;
 
-    current.targetCompletions = completions;
+    if (current.lastReadSurah == surah && current.lastReadAyah == ayah) return;
+
+    // TODO: Calculate XP based on distance?
+
+    current.lastReadSurah = surah;
+    current.lastReadAyah = ayah;
 
     await db.writeTxn(() async {
       await db.khitmahSettings.put(current);
     });
 
-    ref.invalidateSelf();
+    // We don't invalidateSelf here to avoid re-rendering the whole UI on every scroll
+    // But we might want to update a separate "PositionProvider"
   }
-
-  Future<void> updatePagesRead(int pages) async {
-    final db = await ref.read(localDbProvider.future);
-    final current = state.value;
-    if (current == null) return;
-
-    current.currentPagesRead = pages;
-
-    await db.writeTxn(() async {
-      await db.khitmahSettings.put(current);
-    });
-
-    ref.invalidateSelf();
-  }
-
-  // Pacing Logic
-  KhitmahPacing getPacing() {
-    final settings = state.value;
-    if (settings == null)
-      return const KhitmahPacing(dailyGoal: 20, perPrayer: 4);
-
-    final totalPages = settings.totalPages;
-    const totalDays = 30; // Ramadan standard
-
-    // Simple logic for now: Uniform distribution
-    final pagesPerDay = (totalPages / totalDays).ceil();
-    final pagesPerPrayer = (pagesPerDay / 5).ceil();
-
-    return KhitmahPacing(
-      dailyGoal: pagesPerDay,
-      perPrayer: pagesPerPrayer,
-    );
-  }
-}
-
-class KhitmahPacing {
-  final int dailyGoal;
-  final int perPrayer;
-
-  const KhitmahPacing({required this.dailyGoal, required this.perPrayer});
 }

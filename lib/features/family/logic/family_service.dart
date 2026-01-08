@@ -51,7 +51,7 @@ class FamilyService extends _$FamilyService {
     state = AsyncData(targetUser);
   }
 
-  Future<void> createChildProfile(String name) async {
+  Future<void> createChildProfile(String name, {String? pin}) async {
     final db = await ref.read(localDbProvider.future);
     final currentAdmin = state.value;
 
@@ -61,6 +61,7 @@ class FamilyService extends _$FamilyService {
       ..familyId = currentAdmin?.familyId ?? 'default_family'
       ..coins = 0
       ..level = 1
+      ..hashedPin = pin != null ? _hashPin(pin) : null
       ..currentStreak = 0; // Explicitly set to 1 or 0 to avoid huge defaults
 
     await db.writeTxn(() => db.userEntitys.put(newChild));

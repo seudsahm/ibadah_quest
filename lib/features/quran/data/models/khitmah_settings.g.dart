@@ -17,28 +17,88 @@ const KhitmahSettingsSchema = CollectionSchema(
   name: r'KhitmahSettings',
   id: 6469107046090027532,
   properties: {
-    r'currentPagesRead': PropertySchema(
+    r'calculatedDailyAyahs': PropertySchema(
       id: 0,
+      name: r'calculatedDailyAyahs',
+      type: IsarType.long,
+    ),
+    r'completionProgress': PropertySchema(
+      id: 1,
+      name: r'completionProgress',
+      type: IsarType.double,
+    ),
+    r'currentPagesRead': PropertySchema(
+      id: 2,
       name: r'currentPagesRead',
       type: IsarType.long,
     ),
-    r'startDate': PropertySchema(
-      id: 1,
-      name: r'startDate',
+    r'currentStreak': PropertySchema(
+      id: 3,
+      name: r'currentStreak',
+      type: IsarType.long,
+    ),
+    r'dailyAyahsRead': PropertySchema(
+      id: 4,
+      name: r'dailyAyahsRead',
+      type: IsarType.long,
+    ),
+    r'dailyGoalAyahs': PropertySchema(
+      id: 5,
+      name: r'dailyGoalAyahs',
+      type: IsarType.long,
+    ),
+    r'lastReadAyah': PropertySchema(
+      id: 6,
+      name: r'lastReadAyah',
+      type: IsarType.long,
+    ),
+    r'lastReadDate': PropertySchema(
+      id: 7,
+      name: r'lastReadDate',
+      type: IsarType.dateTime,
+    ),
+    r'lastReadSurah': PropertySchema(
+      id: 8,
+      name: r'lastReadSurah',
+      type: IsarType.long,
+    ),
+    r'pagesPerDay': PropertySchema(
+      id: 9,
+      name: r'pagesPerDay',
+      type: IsarType.long,
+    ),
+    r'pagesPerPrayer': PropertySchema(
+      id: 10,
+      name: r'pagesPerPrayer',
+      type: IsarType.long,
+    ),
+    r'remainingAyahs': PropertySchema(
+      id: 11,
+      name: r'remainingAyahs',
+      type: IsarType.long,
+    ),
+    r'remainingDays': PropertySchema(
+      id: 12,
+      name: r'remainingDays',
+      type: IsarType.long,
+    ),
+    r'targetCompletionDate': PropertySchema(
+      id: 13,
+      name: r'targetCompletionDate',
       type: IsarType.dateTime,
     ),
     r'targetCompletions': PropertySchema(
-      id: 2,
+      id: 14,
       name: r'targetCompletions',
       type: IsarType.long,
     ),
-    r'totalPages': PropertySchema(
-      id: 3,
-      name: r'totalPages',
+    r'totalAyahsRead': PropertySchema(
+      id: 15,
+      name: r'totalAyahsRead',
       type: IsarType.long,
     ),
     r'userId': PropertySchema(
-      id: 4,
+      id: 16,
       name: r'userId',
       type: IsarType.long,
     )
@@ -72,11 +132,23 @@ void _khitmahSettingsSerialize(
   List<int> offsets,
   Map<Type, List<int>> allOffsets,
 ) {
-  writer.writeLong(offsets[0], object.currentPagesRead);
-  writer.writeDateTime(offsets[1], object.startDate);
-  writer.writeLong(offsets[2], object.targetCompletions);
-  writer.writeLong(offsets[3], object.totalPages);
-  writer.writeLong(offsets[4], object.userId);
+  writer.writeLong(offsets[0], object.calculatedDailyAyahs);
+  writer.writeDouble(offsets[1], object.completionProgress);
+  writer.writeLong(offsets[2], object.currentPagesRead);
+  writer.writeLong(offsets[3], object.currentStreak);
+  writer.writeLong(offsets[4], object.dailyAyahsRead);
+  writer.writeLong(offsets[5], object.dailyGoalAyahs);
+  writer.writeLong(offsets[6], object.lastReadAyah);
+  writer.writeDateTime(offsets[7], object.lastReadDate);
+  writer.writeLong(offsets[8], object.lastReadSurah);
+  writer.writeLong(offsets[9], object.pagesPerDay);
+  writer.writeLong(offsets[10], object.pagesPerPrayer);
+  writer.writeLong(offsets[11], object.remainingAyahs);
+  writer.writeLong(offsets[12], object.remainingDays);
+  writer.writeDateTime(offsets[13], object.targetCompletionDate);
+  writer.writeLong(offsets[14], object.targetCompletions);
+  writer.writeLong(offsets[15], object.totalAyahsRead);
+  writer.writeLong(offsets[16], object.userId);
 }
 
 KhitmahSettings _khitmahSettingsDeserialize(
@@ -86,11 +158,19 @@ KhitmahSettings _khitmahSettingsDeserialize(
   Map<Type, List<int>> allOffsets,
 ) {
   final object = KhitmahSettings();
-  object.currentPagesRead = reader.readLong(offsets[0]);
+  object.currentPagesRead = reader.readLong(offsets[2]);
+  object.currentStreak = reader.readLong(offsets[3]);
+  object.dailyAyahsRead = reader.readLong(offsets[4]);
+  object.dailyGoalAyahs = reader.readLong(offsets[5]);
   object.id = id;
-  object.startDate = reader.readDateTimeOrNull(offsets[1]);
-  object.targetCompletions = reader.readLong(offsets[2]);
-  object.userId = reader.readLong(offsets[4]);
+  object.lastReadAyah = reader.readLong(offsets[6]);
+  object.lastReadDate = reader.readDateTimeOrNull(offsets[7]);
+  object.lastReadSurah = reader.readLong(offsets[8]);
+  object.pagesPerDay = reader.readLong(offsets[9]);
+  object.pagesPerPrayer = reader.readLong(offsets[10]);
+  object.targetCompletionDate = reader.readDateTimeOrNull(offsets[13]);
+  object.targetCompletions = reader.readLong(offsets[14]);
+  object.userId = reader.readLong(offsets[16]);
   return object;
 }
 
@@ -104,12 +184,36 @@ P _khitmahSettingsDeserializeProp<P>(
     case 0:
       return (reader.readLong(offset)) as P;
     case 1:
-      return (reader.readDateTimeOrNull(offset)) as P;
+      return (reader.readDouble(offset)) as P;
     case 2:
       return (reader.readLong(offset)) as P;
     case 3:
       return (reader.readLong(offset)) as P;
     case 4:
+      return (reader.readLong(offset)) as P;
+    case 5:
+      return (reader.readLong(offset)) as P;
+    case 6:
+      return (reader.readLong(offset)) as P;
+    case 7:
+      return (reader.readDateTimeOrNull(offset)) as P;
+    case 8:
+      return (reader.readLong(offset)) as P;
+    case 9:
+      return (reader.readLong(offset)) as P;
+    case 10:
+      return (reader.readLong(offset)) as P;
+    case 11:
+      return (reader.readLong(offset)) as P;
+    case 12:
+      return (reader.readLong(offset)) as P;
+    case 13:
+      return (reader.readDateTimeOrNull(offset)) as P;
+    case 14:
+      return (reader.readLong(offset)) as P;
+    case 15:
+      return (reader.readLong(offset)) as P;
+    case 16:
       return (reader.readLong(offset)) as P;
     default:
       throw IsarError('Unknown property with id $propertyId');
@@ -212,6 +316,128 @@ extension KhitmahSettingsQueryWhere
 extension KhitmahSettingsQueryFilter
     on QueryBuilder<KhitmahSettings, KhitmahSettings, QFilterCondition> {
   QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      calculatedDailyAyahsEqualTo(int value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'calculatedDailyAyahs',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      calculatedDailyAyahsGreaterThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        include: include,
+        property: r'calculatedDailyAyahs',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      calculatedDailyAyahsLessThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.lessThan(
+        include: include,
+        property: r'calculatedDailyAyahs',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      calculatedDailyAyahsBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.between(
+        property: r'calculatedDailyAyahs',
+        lower: lower,
+        includeLower: includeLower,
+        upper: upper,
+        includeUpper: includeUpper,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      completionProgressEqualTo(
+    double value, {
+    double epsilon = Query.epsilon,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'completionProgress',
+        value: value,
+        epsilon: epsilon,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      completionProgressGreaterThan(
+    double value, {
+    bool include = false,
+    double epsilon = Query.epsilon,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        include: include,
+        property: r'completionProgress',
+        value: value,
+        epsilon: epsilon,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      completionProgressLessThan(
+    double value, {
+    bool include = false,
+    double epsilon = Query.epsilon,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.lessThan(
+        include: include,
+        property: r'completionProgress',
+        value: value,
+        epsilon: epsilon,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      completionProgressBetween(
+    double lower,
+    double upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+    double epsilon = Query.epsilon,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.between(
+        property: r'completionProgress',
+        lower: lower,
+        includeLower: includeLower,
+        upper: upper,
+        includeUpper: includeUpper,
+        epsilon: epsilon,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
       currentPagesReadEqualTo(int value) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
@@ -259,6 +485,174 @@ extension KhitmahSettingsQueryFilter
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.between(
         property: r'currentPagesRead',
+        lower: lower,
+        includeLower: includeLower,
+        upper: upper,
+        includeUpper: includeUpper,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      currentStreakEqualTo(int value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'currentStreak',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      currentStreakGreaterThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        include: include,
+        property: r'currentStreak',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      currentStreakLessThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.lessThan(
+        include: include,
+        property: r'currentStreak',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      currentStreakBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.between(
+        property: r'currentStreak',
+        lower: lower,
+        includeLower: includeLower,
+        upper: upper,
+        includeUpper: includeUpper,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      dailyAyahsReadEqualTo(int value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'dailyAyahsRead',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      dailyAyahsReadGreaterThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        include: include,
+        property: r'dailyAyahsRead',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      dailyAyahsReadLessThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.lessThan(
+        include: include,
+        property: r'dailyAyahsRead',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      dailyAyahsReadBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.between(
+        property: r'dailyAyahsRead',
+        lower: lower,
+        includeLower: includeLower,
+        upper: upper,
+        includeUpper: includeUpper,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      dailyGoalAyahsEqualTo(int value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'dailyGoalAyahs',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      dailyGoalAyahsGreaterThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        include: include,
+        property: r'dailyGoalAyahs',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      dailyGoalAyahsLessThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.lessThan(
+        include: include,
+        property: r'dailyGoalAyahs',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      dailyGoalAyahsBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.between(
+        property: r'dailyGoalAyahs',
         lower: lower,
         includeLower: includeLower,
         upper: upper,
@@ -324,63 +718,119 @@ extension KhitmahSettingsQueryFilter
   }
 
   QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
-      startDateIsNull() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNull(
-        property: r'startDate',
-      ));
-    });
-  }
-
-  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
-      startDateIsNotNull() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNotNull(
-        property: r'startDate',
-      ));
-    });
-  }
-
-  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
-      startDateEqualTo(DateTime? value) {
+      lastReadAyahEqualTo(int value) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'startDate',
+        property: r'lastReadAyah',
         value: value,
       ));
     });
   }
 
   QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
-      startDateGreaterThan(
+      lastReadAyahGreaterThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        include: include,
+        property: r'lastReadAyah',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      lastReadAyahLessThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.lessThan(
+        include: include,
+        property: r'lastReadAyah',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      lastReadAyahBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.between(
+        property: r'lastReadAyah',
+        lower: lower,
+        includeLower: includeLower,
+        upper: upper,
+        includeUpper: includeUpper,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      lastReadDateIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(const FilterCondition.isNull(
+        property: r'lastReadDate',
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      lastReadDateIsNotNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(const FilterCondition.isNotNull(
+        property: r'lastReadDate',
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      lastReadDateEqualTo(DateTime? value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'lastReadDate',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      lastReadDateGreaterThan(
     DateTime? value, {
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.greaterThan(
         include: include,
-        property: r'startDate',
+        property: r'lastReadDate',
         value: value,
       ));
     });
   }
 
   QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
-      startDateLessThan(
+      lastReadDateLessThan(
     DateTime? value, {
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.lessThan(
         include: include,
-        property: r'startDate',
+        property: r'lastReadDate',
         value: value,
       ));
     });
   }
 
   QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
-      startDateBetween(
+      lastReadDateBetween(
     DateTime? lower,
     DateTime? upper, {
     bool includeLower = true,
@@ -388,7 +838,361 @@ extension KhitmahSettingsQueryFilter
   }) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.between(
-        property: r'startDate',
+        property: r'lastReadDate',
+        lower: lower,
+        includeLower: includeLower,
+        upper: upper,
+        includeUpper: includeUpper,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      lastReadSurahEqualTo(int value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'lastReadSurah',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      lastReadSurahGreaterThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        include: include,
+        property: r'lastReadSurah',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      lastReadSurahLessThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.lessThan(
+        include: include,
+        property: r'lastReadSurah',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      lastReadSurahBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.between(
+        property: r'lastReadSurah',
+        lower: lower,
+        includeLower: includeLower,
+        upper: upper,
+        includeUpper: includeUpper,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      pagesPerDayEqualTo(int value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'pagesPerDay',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      pagesPerDayGreaterThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        include: include,
+        property: r'pagesPerDay',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      pagesPerDayLessThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.lessThan(
+        include: include,
+        property: r'pagesPerDay',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      pagesPerDayBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.between(
+        property: r'pagesPerDay',
+        lower: lower,
+        includeLower: includeLower,
+        upper: upper,
+        includeUpper: includeUpper,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      pagesPerPrayerEqualTo(int value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'pagesPerPrayer',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      pagesPerPrayerGreaterThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        include: include,
+        property: r'pagesPerPrayer',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      pagesPerPrayerLessThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.lessThan(
+        include: include,
+        property: r'pagesPerPrayer',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      pagesPerPrayerBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.between(
+        property: r'pagesPerPrayer',
+        lower: lower,
+        includeLower: includeLower,
+        upper: upper,
+        includeUpper: includeUpper,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      remainingAyahsEqualTo(int value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'remainingAyahs',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      remainingAyahsGreaterThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        include: include,
+        property: r'remainingAyahs',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      remainingAyahsLessThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.lessThan(
+        include: include,
+        property: r'remainingAyahs',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      remainingAyahsBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.between(
+        property: r'remainingAyahs',
+        lower: lower,
+        includeLower: includeLower,
+        upper: upper,
+        includeUpper: includeUpper,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      remainingDaysEqualTo(int value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'remainingDays',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      remainingDaysGreaterThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        include: include,
+        property: r'remainingDays',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      remainingDaysLessThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.lessThan(
+        include: include,
+        property: r'remainingDays',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      remainingDaysBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.between(
+        property: r'remainingDays',
+        lower: lower,
+        includeLower: includeLower,
+        upper: upper,
+        includeUpper: includeUpper,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      targetCompletionDateIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(const FilterCondition.isNull(
+        property: r'targetCompletionDate',
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      targetCompletionDateIsNotNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(const FilterCondition.isNotNull(
+        property: r'targetCompletionDate',
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      targetCompletionDateEqualTo(DateTime? value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'targetCompletionDate',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      targetCompletionDateGreaterThan(
+    DateTime? value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        include: include,
+        property: r'targetCompletionDate',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      targetCompletionDateLessThan(
+    DateTime? value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.lessThan(
+        include: include,
+        property: r'targetCompletionDate',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
+      targetCompletionDateBetween(
+    DateTime? lower,
+    DateTime? upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.between(
+        property: r'targetCompletionDate',
         lower: lower,
         includeLower: includeLower,
         upper: upper,
@@ -454,45 +1258,45 @@ extension KhitmahSettingsQueryFilter
   }
 
   QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
-      totalPagesEqualTo(int value) {
+      totalAyahsReadEqualTo(int value) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'totalPages',
+        property: r'totalAyahsRead',
         value: value,
       ));
     });
   }
 
   QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
-      totalPagesGreaterThan(
+      totalAyahsReadGreaterThan(
     int value, {
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.greaterThan(
         include: include,
-        property: r'totalPages',
+        property: r'totalAyahsRead',
         value: value,
       ));
     });
   }
 
   QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
-      totalPagesLessThan(
+      totalAyahsReadLessThan(
     int value, {
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.lessThan(
         include: include,
-        property: r'totalPages',
+        property: r'totalAyahsRead',
         value: value,
       ));
     });
   }
 
   QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterFilterCondition>
-      totalPagesBetween(
+      totalAyahsReadBetween(
     int lower,
     int upper, {
     bool includeLower = true,
@@ -500,7 +1304,7 @@ extension KhitmahSettingsQueryFilter
   }) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.between(
-        property: r'totalPages',
+        property: r'totalAyahsRead',
         lower: lower,
         includeLower: includeLower,
         upper: upper,
@@ -575,6 +1379,34 @@ extension KhitmahSettingsQueryLinks
 extension KhitmahSettingsQuerySortBy
     on QueryBuilder<KhitmahSettings, KhitmahSettings, QSortBy> {
   QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByCalculatedDailyAyahs() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'calculatedDailyAyahs', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByCalculatedDailyAyahsDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'calculatedDailyAyahs', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByCompletionProgress() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'completionProgress', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByCompletionProgressDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'completionProgress', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
       sortByCurrentPagesRead() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'currentPagesRead', Sort.asc);
@@ -589,16 +1421,156 @@ extension KhitmahSettingsQuerySortBy
   }
 
   QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
-      sortByStartDate() {
+      sortByCurrentStreak() {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'startDate', Sort.asc);
+      return query.addSortBy(r'currentStreak', Sort.asc);
     });
   }
 
   QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
-      sortByStartDateDesc() {
+      sortByCurrentStreakDesc() {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'startDate', Sort.desc);
+      return query.addSortBy(r'currentStreak', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByDailyAyahsRead() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'dailyAyahsRead', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByDailyAyahsReadDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'dailyAyahsRead', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByDailyGoalAyahs() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'dailyGoalAyahs', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByDailyGoalAyahsDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'dailyGoalAyahs', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByLastReadAyah() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'lastReadAyah', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByLastReadAyahDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'lastReadAyah', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByLastReadDate() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'lastReadDate', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByLastReadDateDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'lastReadDate', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByLastReadSurah() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'lastReadSurah', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByLastReadSurahDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'lastReadSurah', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByPagesPerDay() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'pagesPerDay', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByPagesPerDayDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'pagesPerDay', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByPagesPerPrayer() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'pagesPerPrayer', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByPagesPerPrayerDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'pagesPerPrayer', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByRemainingAyahs() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'remainingAyahs', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByRemainingAyahsDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'remainingAyahs', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByRemainingDays() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'remainingDays', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByRemainingDaysDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'remainingDays', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByTargetCompletionDate() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'targetCompletionDate', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      sortByTargetCompletionDateDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'targetCompletionDate', Sort.desc);
     });
   }
 
@@ -617,16 +1589,16 @@ extension KhitmahSettingsQuerySortBy
   }
 
   QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
-      sortByTotalPages() {
+      sortByTotalAyahsRead() {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'totalPages', Sort.asc);
+      return query.addSortBy(r'totalAyahsRead', Sort.asc);
     });
   }
 
   QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
-      sortByTotalPagesDesc() {
+      sortByTotalAyahsReadDesc() {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'totalPages', Sort.desc);
+      return query.addSortBy(r'totalAyahsRead', Sort.desc);
     });
   }
 
@@ -647,6 +1619,34 @@ extension KhitmahSettingsQuerySortBy
 extension KhitmahSettingsQuerySortThenBy
     on QueryBuilder<KhitmahSettings, KhitmahSettings, QSortThenBy> {
   QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByCalculatedDailyAyahs() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'calculatedDailyAyahs', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByCalculatedDailyAyahsDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'calculatedDailyAyahs', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByCompletionProgress() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'completionProgress', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByCompletionProgressDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'completionProgress', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
       thenByCurrentPagesRead() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'currentPagesRead', Sort.asc);
@@ -657,6 +1657,48 @@ extension KhitmahSettingsQuerySortThenBy
       thenByCurrentPagesReadDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'currentPagesRead', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByCurrentStreak() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'currentStreak', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByCurrentStreakDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'currentStreak', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByDailyAyahsRead() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'dailyAyahsRead', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByDailyAyahsReadDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'dailyAyahsRead', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByDailyGoalAyahs() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'dailyGoalAyahs', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByDailyGoalAyahsDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'dailyGoalAyahs', Sort.desc);
     });
   }
 
@@ -673,16 +1715,114 @@ extension KhitmahSettingsQuerySortThenBy
   }
 
   QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
-      thenByStartDate() {
+      thenByLastReadAyah() {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'startDate', Sort.asc);
+      return query.addSortBy(r'lastReadAyah', Sort.asc);
     });
   }
 
   QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
-      thenByStartDateDesc() {
+      thenByLastReadAyahDesc() {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'startDate', Sort.desc);
+      return query.addSortBy(r'lastReadAyah', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByLastReadDate() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'lastReadDate', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByLastReadDateDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'lastReadDate', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByLastReadSurah() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'lastReadSurah', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByLastReadSurahDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'lastReadSurah', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByPagesPerDay() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'pagesPerDay', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByPagesPerDayDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'pagesPerDay', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByPagesPerPrayer() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'pagesPerPrayer', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByPagesPerPrayerDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'pagesPerPrayer', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByRemainingAyahs() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'remainingAyahs', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByRemainingAyahsDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'remainingAyahs', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByRemainingDays() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'remainingDays', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByRemainingDaysDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'remainingDays', Sort.desc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByTargetCompletionDate() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'targetCompletionDate', Sort.asc);
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
+      thenByTargetCompletionDateDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'targetCompletionDate', Sort.desc);
     });
   }
 
@@ -701,16 +1841,16 @@ extension KhitmahSettingsQuerySortThenBy
   }
 
   QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
-      thenByTotalPages() {
+      thenByTotalAyahsRead() {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'totalPages', Sort.asc);
+      return query.addSortBy(r'totalAyahsRead', Sort.asc);
     });
   }
 
   QueryBuilder<KhitmahSettings, KhitmahSettings, QAfterSortBy>
-      thenByTotalPagesDesc() {
+      thenByTotalAyahsReadDesc() {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'totalPages', Sort.desc);
+      return query.addSortBy(r'totalAyahsRead', Sort.desc);
     });
   }
 
@@ -731,6 +1871,20 @@ extension KhitmahSettingsQuerySortThenBy
 extension KhitmahSettingsQueryWhereDistinct
     on QueryBuilder<KhitmahSettings, KhitmahSettings, QDistinct> {
   QueryBuilder<KhitmahSettings, KhitmahSettings, QDistinct>
+      distinctByCalculatedDailyAyahs() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'calculatedDailyAyahs');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QDistinct>
+      distinctByCompletionProgress() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'completionProgress');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QDistinct>
       distinctByCurrentPagesRead() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'currentPagesRead');
@@ -738,9 +1892,79 @@ extension KhitmahSettingsQueryWhereDistinct
   }
 
   QueryBuilder<KhitmahSettings, KhitmahSettings, QDistinct>
-      distinctByStartDate() {
+      distinctByCurrentStreak() {
     return QueryBuilder.apply(this, (query) {
-      return query.addDistinctBy(r'startDate');
+      return query.addDistinctBy(r'currentStreak');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QDistinct>
+      distinctByDailyAyahsRead() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'dailyAyahsRead');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QDistinct>
+      distinctByDailyGoalAyahs() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'dailyGoalAyahs');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QDistinct>
+      distinctByLastReadAyah() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'lastReadAyah');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QDistinct>
+      distinctByLastReadDate() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'lastReadDate');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QDistinct>
+      distinctByLastReadSurah() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'lastReadSurah');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QDistinct>
+      distinctByPagesPerDay() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'pagesPerDay');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QDistinct>
+      distinctByPagesPerPrayer() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'pagesPerPrayer');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QDistinct>
+      distinctByRemainingAyahs() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'remainingAyahs');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QDistinct>
+      distinctByRemainingDays() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'remainingDays');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, KhitmahSettings, QDistinct>
+      distinctByTargetCompletionDate() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'targetCompletionDate');
     });
   }
 
@@ -752,9 +1976,9 @@ extension KhitmahSettingsQueryWhereDistinct
   }
 
   QueryBuilder<KhitmahSettings, KhitmahSettings, QDistinct>
-      distinctByTotalPages() {
+      distinctByTotalAyahsRead() {
     return QueryBuilder.apply(this, (query) {
-      return query.addDistinctBy(r'totalPages');
+      return query.addDistinctBy(r'totalAyahsRead');
     });
   }
 
@@ -774,16 +1998,95 @@ extension KhitmahSettingsQueryProperty
   }
 
   QueryBuilder<KhitmahSettings, int, QQueryOperations>
+      calculatedDailyAyahsProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'calculatedDailyAyahs');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, double, QQueryOperations>
+      completionProgressProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'completionProgress');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, int, QQueryOperations>
       currentPagesReadProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'currentPagesRead');
     });
   }
 
-  QueryBuilder<KhitmahSettings, DateTime?, QQueryOperations>
-      startDateProperty() {
+  QueryBuilder<KhitmahSettings, int, QQueryOperations> currentStreakProperty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addPropertyName(r'startDate');
+      return query.addPropertyName(r'currentStreak');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, int, QQueryOperations>
+      dailyAyahsReadProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'dailyAyahsRead');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, int, QQueryOperations>
+      dailyGoalAyahsProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'dailyGoalAyahs');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, int, QQueryOperations> lastReadAyahProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'lastReadAyah');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, DateTime?, QQueryOperations>
+      lastReadDateProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'lastReadDate');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, int, QQueryOperations> lastReadSurahProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'lastReadSurah');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, int, QQueryOperations> pagesPerDayProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'pagesPerDay');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, int, QQueryOperations>
+      pagesPerPrayerProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'pagesPerPrayer');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, int, QQueryOperations>
+      remainingAyahsProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'remainingAyahs');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, int, QQueryOperations> remainingDaysProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'remainingDays');
+    });
+  }
+
+  QueryBuilder<KhitmahSettings, DateTime?, QQueryOperations>
+      targetCompletionDateProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'targetCompletionDate');
     });
   }
 
@@ -794,9 +2097,10 @@ extension KhitmahSettingsQueryProperty
     });
   }
 
-  QueryBuilder<KhitmahSettings, int, QQueryOperations> totalPagesProperty() {
+  QueryBuilder<KhitmahSettings, int, QQueryOperations>
+      totalAyahsReadProperty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addPropertyName(r'totalPages');
+      return query.addPropertyName(r'totalAyahsRead');
     });
   }
 

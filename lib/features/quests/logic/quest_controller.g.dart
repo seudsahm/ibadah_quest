@@ -6,7 +6,7 @@ part of 'quest_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$questControllerHash() => r'9241a7284c36b9f05ab8565567955dbe85a8375a';
+String _$questControllerHash() => r'c456a23db0f8071050dff826ebdf422b423fc7ff';
 
 /// See also [QuestController].
 @ProviderFor(QuestController)

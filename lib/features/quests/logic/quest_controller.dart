@@ -4,6 +4,9 @@ import 'package:ibadah_quest/features/quests/data/models/quest_entity.dart';
 import 'package:ibadah_quest/features/gamification/data/models/user_entity.dart';
 import 'package:ibadah_quest/features/family/logic/family_service.dart';
 import 'package:ibadah_quest/core/services/season_manager.dart';
+import 'package:ibadah_quest/features/gamification/logic/badge_service.dart';
+import 'package:ibadah_quest/features/streaks/logic/streak_service.dart';
+import 'package:ibadah_quest/features/streaks/data/models/streak_entity.dart';
 import 'package:isar/isar.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:jhijri/jhijri.dart';
@@ -49,7 +52,7 @@ class QuestController extends _$QuestController {
       ..description = 'Attend the Eid prayer with your community and celebrate!'
       ..xpReward = 500 // Big reward for Eid!
       ..coinReward = 100
-      ..category = 'Special'
+      ..category = QuestCategory.seasonal
       ..frequency = QuestFrequency.oneTime
       ..seasonId = season.toString();
 
@@ -77,7 +80,7 @@ class QuestController extends _$QuestController {
       ..description = 'Deeds are raised today! Fast and earn extra rewards.'
       ..xpReward = 250
       ..coinReward = 50
-      ..category = 'Sunnah'
+      ..category = QuestCategory.sunnah
       ..frequency = QuestFrequency.weekly // Recurring!
       ..seasonId = SeasonID.season_sunnah.toString();
 
@@ -103,7 +106,7 @@ class QuestController extends _$QuestController {
       ..description = 'Fasting this day expiates sins of the previous year.'
       ..xpReward = 1000 // Huge reward
       ..coinReward = 200
-      ..category = 'Special'
+      ..category = QuestCategory.seasonal
       ..frequency = QuestFrequency.oneTime
       ..seasonId = SeasonID.season_ashura.toString();
 
@@ -146,10 +149,21 @@ class QuestController extends _$QuestController {
     }
 
     final int earnedXp = (quest.xpReward * multiplier).round();
+    final int earnedCoins = (quest.coinReward * multiplier).round();
 
     await db.writeTxn(() async {
-      // 2. Update XP
+      // 2. Update XP & Coins
       activeUser.xp += earnedXp;
+      activeUser.coins += earnedCoins;
+
+      // Level Up Logic
+      final nextLevelXp = activeUser.level * 100;
+      if (activeUser.xp >= nextLevelXp) {
+        activeUser.level++;
+        // Bonus coins for leveling up
+        activeUser.coins += 50;
+      }
+
       await db.userEntitys.put(activeUser);
 
       // 3. Create Log
@@ -162,5 +176,16 @@ class QuestController extends _$QuestController {
 
       await db.logEntitys.put(log);
     });
+
+    // Refresh user state
+    ref.invalidate(familyServiceProvider);
+
+    // Record quest streak
+    await ref
+        .read(streakServiceProvider.notifier)
+        .recordActivity(StreakType.quest);
+
+    // Check Badges
+    ref.read(badgeServiceProvider.notifier).checkBadges();
   }
 }

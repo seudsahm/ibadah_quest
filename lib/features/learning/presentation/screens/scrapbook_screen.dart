@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:ibadah_quest/presentation/theme/app_styles.dart';
-import 'package:ibadah_quest/presentation/widgets/glass_card.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:ibadah_quest/core/theme/eternal_ascension/noor_palette.dart';
 import 'package:ibadah_quest/features/learning/logic/scrapbook_service.dart';
 import 'package:ibadah_quest/core/services/season_manager.dart';
 
+/// Scrapbook Screen - Redesigned to match Siraat/Mihrab theme
 class ScrapbookScreen extends ConsumerStatefulWidget {
   const ScrapbookScreen({super.key});
 
@@ -19,69 +21,153 @@ class _ScrapbookScreenState extends ConsumerState<ScrapbookScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0D0D1A),
+      backgroundColor: const Color(0xFF0F172A), // Dark slate
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: const Color(0xFF1E293B),
         elevation: 0,
-        title: const Text("Spiritual Scrapbook", style: AppStyles.h2),
+        title: Text(
+          "Spiritual Scrapbook",
+          style: GoogleFonts.outfit(
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
         centerTitle: true,
+        iconTheme: const IconThemeData(color: Colors.white),
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Info Card
-            GlassCard(
-              padding: const EdgeInsets.all(20),
+            // Hero Card
+            Container(
+              padding: const EdgeInsets.all(28),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    const Color(0xFF8B5CF6), // Purple
+                    const Color(0xFF7C3AED),
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(20),
+                boxShadow: [
+                  BoxShadow(
+                    color: const Color(0xFF8B5CF6).withOpacity(0.3),
+                    blurRadius: 20,
+                    offset: const Offset(0, 10),
+                  ),
+                ],
+              ),
               child: Column(
                 children: [
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: Colors.purple.withOpacity(0.2),
+                      color: Colors.white.withOpacity(0.15),
                     ),
-                    child: const Icon(Icons.auto_fix_high,
-                        color: Colors.purple, size: 40),
+                    child: Icon(
+                      Icons.auto_fix_high_rounded,
+                      color: NoorPalette.divineGold,
+                      size: 40,
+                    ),
                   ),
-                  const SizedBox(height: 16),
-                  const Text("Create Your Scrapbook", style: AppStyles.h2),
-                  const SizedBox(height: 8),
-                  const Text(
-                    "Generate a beautiful digital scrapbook compiling your achievements, milestones, and spiritual journey from a season.",
-                    style: AppStyles.body,
+                  const SizedBox(height: 20),
+                  Text(
+                    "Create Your Scrapbook",
+                    style: GoogleFonts.outfit(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    "Generate a beautiful digital scrapbook of your achievements and spiritual journey.",
+                    style: GoogleFonts.outfit(
+                      fontSize: 14,
+                      color: Colors.white.withOpacity(0.85),
+                    ),
                     textAlign: TextAlign.center,
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 28),
 
             // Season Selection
-            const Text("Select Season", style: AppStyles.h3),
-            const SizedBox(height: 12),
-            _buildSeasonOption(SeasonID.season_ramadan, "Ramadan Journey",
-                Icons.nights_stay, Colors.amber),
-            const SizedBox(height: 8),
-            _buildSeasonOption(SeasonID.season_eid_adha, "Hajj Season",
-                Icons.mosque, Colors.teal),
-            const SizedBox(height: 8),
-            _buildSeasonOption(SeasonID.season_ashura, "Muharram",
-                Icons.water_drop, Colors.blue),
-            const SizedBox(height: 8),
-            _buildSeasonOption(SeasonID.season_sunnah, "Regular Season",
-                Icons.calendar_today, Colors.green),
-            const SizedBox(height: 32),
+            Text(
+              "Select Season",
+              style: GoogleFonts.outfit(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+            const SizedBox(height: 14),
+            _buildSeasonOption(
+              SeasonID.season_ramadan,
+              "Ramadan Journey",
+              Icons.nights_stay_rounded,
+              const Color(0xFFF59E0B),
+            ),
+            const SizedBox(height: 10),
+            _buildSeasonOption(
+              SeasonID.season_eid_adha,
+              "Hajj Season",
+              Icons.mosque_rounded,
+              const Color(0xFF14B8A6),
+            ),
+            const SizedBox(height: 10),
+            _buildSeasonOption(
+              SeasonID.season_ashura,
+              "Muharram",
+              Icons.water_drop_rounded,
+              const Color(0xFF3B82F6),
+            ),
+            const SizedBox(height: 10),
+            _buildSeasonOption(
+              SeasonID.season_sunnah,
+              "Regular Season",
+              Icons.calendar_today_rounded,
+              NoorPalette.emeraldInk,
+            ),
+            const SizedBox(height: 28),
 
-            // Preview what's included
-            const Text("What's Included", style: AppStyles.h3),
-            const SizedBox(height: 12),
-            _buildIncludeItem(Icons.emoji_events, "Total XP & Achievements"),
-            _buildIncludeItem(Icons.check_circle, "Quests Completed"),
-            _buildIncludeItem(Icons.military_tech, "Badges Unlocked"),
-            _buildIncludeItem(Icons.local_fire_department, "Streak Records"),
-            _buildIncludeItem(Icons.timeline, "Milestones Achieved"),
+            // What's Included
+            Text(
+              "What's Included",
+              style: GoogleFonts.outfit(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+            const SizedBox(height: 14),
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: const Color(0xFF1E293B),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Column(
+                children: [
+                  _buildIncludeItem(
+                      Icons.emoji_events_rounded, "Total XP & Achievements"),
+                  _buildIncludeItem(
+                      Icons.check_circle_rounded, "Quests Completed"),
+                  _buildIncludeItem(
+                      Icons.military_tech_rounded, "Badges Unlocked"),
+                  _buildIncludeItem(
+                      Icons.local_fire_department_rounded, "Streak Records"),
+                  _buildIncludeItem(
+                      Icons.timeline_rounded, "Milestones Achieved"),
+                ],
+              ),
+            ),
             const SizedBox(height: 32),
 
             // Generate Button
@@ -90,24 +176,35 @@ class _ScrapbookScreenState extends ConsumerState<ScrapbookScreen> {
               child: ElevatedButton.icon(
                 onPressed: _isGenerating ? null : _generateScrapbook,
                 icon: _isGenerating
-                    ? const SizedBox(
+                    ? SizedBox(
                         width: 20,
                         height: 20,
                         child: CircularProgressIndicator(
-                            strokeWidth: 2, color: Colors.black),
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
                       )
-                    : const Icon(Icons.auto_fix_high, color: Colors.black),
+                    : const Icon(Icons.auto_fix_high_rounded),
                 label: Text(
                   _isGenerating ? "Generating..." : "Generate Scrapbook",
-                  style: const TextStyle(
-                      color: Colors.black, fontWeight: FontWeight.bold),
+                  style: GoogleFonts.outfit(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.purple,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  backgroundColor: const Color(0xFF8B5CF6),
+                  foregroundColor: Colors.white,
+                  disabledBackgroundColor:
+                      const Color(0xFF8B5CF6).withOpacity(0.5),
+                  padding: const EdgeInsets.symmetric(vertical: 18),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
                 ),
               ),
             ),
+            const SizedBox(height: 80),
           ],
         ),
       ),
@@ -118,21 +215,41 @@ class _ScrapbookScreenState extends ConsumerState<ScrapbookScreen> {
       SeasonID season, String label, IconData icon, Color color) {
     final isSelected = _selectedSeason == season;
     return GestureDetector(
-      onTap: () => setState(() => _selectedSeason = season),
+      onTap: () {
+        HapticFeedback.lightImpact();
+        setState(() => _selectedSeason = season);
+      },
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: isSelected ? color.withOpacity(0.2) : Colors.white10,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: isSelected ? color : Colors.white24),
+          color: isSelected ? color.withOpacity(0.15) : const Color(0xFF1E293B),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: isSelected ? color : Colors.transparent,
+          ),
         ),
         child: Row(
           children: [
-            Icon(icon, color: color),
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: color.withOpacity(0.15),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(icon, color: color, size: 22),
+            ),
             const SizedBox(width: 16),
-            Text(label, style: AppStyles.body),
-            const Spacer(),
-            if (isSelected) Icon(Icons.check_circle, color: color),
+            Expanded(
+              child: Text(
+                label,
+                style: GoogleFonts.outfit(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+            if (isSelected) Icon(Icons.check_circle, color: color, size: 22),
           ],
         ),
       ),
@@ -141,18 +258,32 @@ class _ScrapbookScreenState extends ConsumerState<ScrapbookScreen> {
 
   Widget _buildIncludeItem(IconData icon, String text) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: [
-          Icon(icon, color: Colors.purple, size: 18),
-          const SizedBox(width: 12),
-          Text(text, style: AppStyles.caption),
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: const Color(0xFF8B5CF6).withOpacity(0.15),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(icon, color: const Color(0xFF8B5CF6), size: 18),
+          ),
+          const SizedBox(width: 14),
+          Text(
+            text,
+            style: GoogleFonts.outfit(
+              fontSize: 14,
+              color: Colors.white.withOpacity(0.85),
+            ),
+          ),
         ],
       ),
     );
   }
 
   Future<void> _generateScrapbook() async {
+    HapticFeedback.mediumImpact();
     setState(() => _isGenerating = true);
 
     try {
@@ -165,13 +296,22 @@ class _ScrapbookScreenState extends ConsumerState<ScrapbookScreen> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Scrapbook generated!")),
+          SnackBar(
+            content: Text(
+              "Scrapbook generated!",
+              style: GoogleFonts.outfit(),
+            ),
+            backgroundColor: NoorPalette.emeraldInk,
+          ),
         );
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Error: $e")),
+          SnackBar(
+            content: Text("Error: $e"),
+            backgroundColor: Colors.red,
+          ),
         );
       }
     }

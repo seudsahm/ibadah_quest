@@ -42,54 +42,84 @@ const UserEntitySchema = CollectionSchema(
       name: r'duelsParticipated',
       type: IsarType.long,
     ),
-    r'familyId': PropertySchema(
+    r'equippedCosmetics': PropertySchema(
       id: 5,
+      name: r'equippedCosmetics',
+      type: IsarType.stringList,
+    ),
+    r'familyId': PropertySchema(
+      id: 6,
       name: r'familyId',
       type: IsarType.string,
     ),
     r'groupId': PropertySchema(
-      id: 6,
+      id: 7,
       name: r'groupId',
       type: IsarType.string,
     ),
     r'hashedPin': PropertySchema(
-      id: 7,
+      id: 8,
       name: r'hashedPin',
       type: IsarType.string,
     ),
     r'isAdmin': PropertySchema(
-      id: 8,
+      id: 9,
       name: r'isAdmin',
       type: IsarType.bool,
     ),
     r'isQaylulahAlarmEnabled': PropertySchema(
-      id: 9,
+      id: 10,
       name: r'isQaylulahAlarmEnabled',
       type: IsarType.bool,
     ),
+    r'lastEnergyRegen': PropertySchema(
+      id: 11,
+      name: r'lastEnergyRegen',
+      type: IsarType.dateTime,
+    ),
     r'lastLogDate': PropertySchema(
-      id: 10,
+      id: 12,
       name: r'lastLogDate',
       type: IsarType.dateTime,
     ),
     r'level': PropertySchema(
-      id: 11,
+      id: 13,
       name: r'level',
       type: IsarType.long,
     ),
     r'name': PropertySchema(
-      id: 12,
+      id: 14,
       name: r'name',
       type: IsarType.string,
     ),
+    r'noorEnergy': PropertySchema(
+      id: 15,
+      name: r'noorEnergy',
+      type: IsarType.long,
+    ),
     r'role': PropertySchema(
-      id: 13,
+      id: 16,
       name: r'role',
       type: IsarType.byte,
       enumMap: _UserEntityroleEnumValueMap,
     ),
+    r'scholarRank': PropertySchema(
+      id: 17,
+      name: r'scholarRank',
+      type: IsarType.string,
+    ),
+    r'scholarXp': PropertySchema(
+      id: 18,
+      name: r'scholarXp',
+      type: IsarType.long,
+    ),
+    r'unlockedCosmetics': PropertySchema(
+      id: 19,
+      name: r'unlockedCosmetics',
+      type: IsarType.stringList,
+    ),
     r'xp': PropertySchema(
-      id: 14,
+      id: 20,
       name: r'xp',
       type: IsarType.long,
     )
@@ -115,6 +145,13 @@ int _userEntityEstimateSize(
 ) {
   var bytesCount = offsets.last;
   bytesCount += 3 + object.avatarId.length * 3;
+  bytesCount += 3 + object.equippedCosmetics.length * 3;
+  {
+    for (var i = 0; i < object.equippedCosmetics.length; i++) {
+      final value = object.equippedCosmetics[i];
+      bytesCount += value.length * 3;
+    }
+  }
   {
     final value = object.familyId;
     if (value != null) {
@@ -134,6 +171,14 @@ int _userEntityEstimateSize(
     }
   }
   bytesCount += 3 + object.name.length * 3;
+  bytesCount += 3 + object.scholarRank.length * 3;
+  bytesCount += 3 + object.unlockedCosmetics.length * 3;
+  {
+    for (var i = 0; i < object.unlockedCosmetics.length; i++) {
+      final value = object.unlockedCosmetics[i];
+      bytesCount += value.length * 3;
+    }
+  }
   return bytesCount;
 }
 
@@ -148,16 +193,22 @@ void _userEntitySerialize(
   writer.writeLong(offsets[2], object.currentStreak);
   writer.writeLong(offsets[3], object.duelWins);
   writer.writeLong(offsets[4], object.duelsParticipated);
-  writer.writeString(offsets[5], object.familyId);
-  writer.writeString(offsets[6], object.groupId);
-  writer.writeString(offsets[7], object.hashedPin);
-  writer.writeBool(offsets[8], object.isAdmin);
-  writer.writeBool(offsets[9], object.isQaylulahAlarmEnabled);
-  writer.writeDateTime(offsets[10], object.lastLogDate);
-  writer.writeLong(offsets[11], object.level);
-  writer.writeString(offsets[12], object.name);
-  writer.writeByte(offsets[13], object.role.index);
-  writer.writeLong(offsets[14], object.xp);
+  writer.writeStringList(offsets[5], object.equippedCosmetics);
+  writer.writeString(offsets[6], object.familyId);
+  writer.writeString(offsets[7], object.groupId);
+  writer.writeString(offsets[8], object.hashedPin);
+  writer.writeBool(offsets[9], object.isAdmin);
+  writer.writeBool(offsets[10], object.isQaylulahAlarmEnabled);
+  writer.writeDateTime(offsets[11], object.lastEnergyRegen);
+  writer.writeDateTime(offsets[12], object.lastLogDate);
+  writer.writeLong(offsets[13], object.level);
+  writer.writeString(offsets[14], object.name);
+  writer.writeLong(offsets[15], object.noorEnergy);
+  writer.writeByte(offsets[16], object.role.index);
+  writer.writeString(offsets[17], object.scholarRank);
+  writer.writeLong(offsets[18], object.scholarXp);
+  writer.writeStringList(offsets[19], object.unlockedCosmetics);
+  writer.writeLong(offsets[20], object.xp);
 }
 
 UserEntity _userEntityDeserialize(
@@ -172,19 +223,25 @@ UserEntity _userEntityDeserialize(
   object.currentStreak = reader.readLong(offsets[2]);
   object.duelWins = reader.readLong(offsets[3]);
   object.duelsParticipated = reader.readLong(offsets[4]);
-  object.familyId = reader.readStringOrNull(offsets[5]);
-  object.groupId = reader.readStringOrNull(offsets[6]);
-  object.hashedPin = reader.readStringOrNull(offsets[7]);
+  object.equippedCosmetics = reader.readStringList(offsets[5]) ?? [];
+  object.familyId = reader.readStringOrNull(offsets[6]);
+  object.groupId = reader.readStringOrNull(offsets[7]);
+  object.hashedPin = reader.readStringOrNull(offsets[8]);
   object.id = id;
-  object.isAdmin = reader.readBool(offsets[8]);
-  object.isQaylulahAlarmEnabled = reader.readBool(offsets[9]);
-  object.lastLogDate = reader.readDateTimeOrNull(offsets[10]);
-  object.level = reader.readLong(offsets[11]);
-  object.name = reader.readString(offsets[12]);
+  object.isAdmin = reader.readBool(offsets[9]);
+  object.isQaylulahAlarmEnabled = reader.readBool(offsets[10]);
+  object.lastEnergyRegen = reader.readDateTimeOrNull(offsets[11]);
+  object.lastLogDate = reader.readDateTimeOrNull(offsets[12]);
+  object.level = reader.readLong(offsets[13]);
+  object.name = reader.readString(offsets[14]);
+  object.noorEnergy = reader.readLong(offsets[15]);
   object.role =
-      _UserEntityroleValueEnumMap[reader.readByteOrNull(offsets[13])] ??
+      _UserEntityroleValueEnumMap[reader.readByteOrNull(offsets[16])] ??
           UserRole.member;
-  object.xp = reader.readLong(offsets[14]);
+  object.scholarRank = reader.readString(offsets[17]);
+  object.scholarXp = reader.readLong(offsets[18]);
+  object.unlockedCosmetics = reader.readStringList(offsets[19]) ?? [];
+  object.xp = reader.readLong(offsets[20]);
   return object;
 }
 
@@ -206,25 +263,37 @@ P _userEntityDeserializeProp<P>(
     case 4:
       return (reader.readLong(offset)) as P;
     case 5:
-      return (reader.readStringOrNull(offset)) as P;
+      return (reader.readStringList(offset) ?? []) as P;
     case 6:
       return (reader.readStringOrNull(offset)) as P;
     case 7:
       return (reader.readStringOrNull(offset)) as P;
     case 8:
-      return (reader.readBool(offset)) as P;
+      return (reader.readStringOrNull(offset)) as P;
     case 9:
       return (reader.readBool(offset)) as P;
     case 10:
-      return (reader.readDateTimeOrNull(offset)) as P;
+      return (reader.readBool(offset)) as P;
     case 11:
-      return (reader.readLong(offset)) as P;
+      return (reader.readDateTimeOrNull(offset)) as P;
     case 12:
-      return (reader.readString(offset)) as P;
+      return (reader.readDateTimeOrNull(offset)) as P;
     case 13:
+      return (reader.readLong(offset)) as P;
+    case 14:
+      return (reader.readString(offset)) as P;
+    case 15:
+      return (reader.readLong(offset)) as P;
+    case 16:
       return (_UserEntityroleValueEnumMap[reader.readByteOrNull(offset)] ??
           UserRole.member) as P;
-    case 14:
+    case 17:
+      return (reader.readString(offset)) as P;
+    case 18:
+      return (reader.readLong(offset)) as P;
+    case 19:
+      return (reader.readStringList(offset) ?? []) as P;
+    case 20:
       return (reader.readLong(offset)) as P;
     default:
       throw IsarError('Unknown property with id $propertyId');
@@ -681,6 +750,233 @@ extension UserEntityQueryFilter
         upper: upper,
         includeUpper: includeUpper,
       ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      equippedCosmeticsElementEqualTo(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'equippedCosmetics',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      equippedCosmeticsElementGreaterThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        include: include,
+        property: r'equippedCosmetics',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      equippedCosmeticsElementLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.lessThan(
+        include: include,
+        property: r'equippedCosmetics',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      equippedCosmeticsElementBetween(
+    String lower,
+    String upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.between(
+        property: r'equippedCosmetics',
+        lower: lower,
+        includeLower: includeLower,
+        upper: upper,
+        includeUpper: includeUpper,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      equippedCosmeticsElementStartsWith(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.startsWith(
+        property: r'equippedCosmetics',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      equippedCosmeticsElementEndsWith(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.endsWith(
+        property: r'equippedCosmetics',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      equippedCosmeticsElementContains(String value,
+          {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.contains(
+        property: r'equippedCosmetics',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      equippedCosmeticsElementMatches(String pattern,
+          {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.matches(
+        property: r'equippedCosmetics',
+        wildcard: pattern,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      equippedCosmeticsElementIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'equippedCosmetics',
+        value: '',
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      equippedCosmeticsElementIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        property: r'equippedCosmetics',
+        value: '',
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      equippedCosmeticsLengthEqualTo(int length) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(
+        r'equippedCosmetics',
+        length,
+        true,
+        length,
+        true,
+      );
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      equippedCosmeticsIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(
+        r'equippedCosmetics',
+        0,
+        true,
+        0,
+        true,
+      );
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      equippedCosmeticsIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(
+        r'equippedCosmetics',
+        0,
+        false,
+        999999,
+        true,
+      );
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      equippedCosmeticsLengthLessThan(
+    int length, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(
+        r'equippedCosmetics',
+        0,
+        true,
+        length,
+        include,
+      );
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      equippedCosmeticsLengthGreaterThan(
+    int length, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(
+        r'equippedCosmetics',
+        length,
+        include,
+        999999,
+        true,
+      );
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      equippedCosmeticsLengthBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(
+        r'equippedCosmetics',
+        lower,
+        includeLower,
+        upper,
+        includeUpper,
+      );
     });
   }
 
@@ -1210,6 +1506,80 @@ extension UserEntityQueryFilter
   }
 
   QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      lastEnergyRegenIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(const FilterCondition.isNull(
+        property: r'lastEnergyRegen',
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      lastEnergyRegenIsNotNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(const FilterCondition.isNotNull(
+        property: r'lastEnergyRegen',
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      lastEnergyRegenEqualTo(DateTime? value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'lastEnergyRegen',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      lastEnergyRegenGreaterThan(
+    DateTime? value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        include: include,
+        property: r'lastEnergyRegen',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      lastEnergyRegenLessThan(
+    DateTime? value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.lessThan(
+        include: include,
+        property: r'lastEnergyRegen',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      lastEnergyRegenBetween(
+    DateTime? lower,
+    DateTime? upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.between(
+        property: r'lastEnergyRegen',
+        lower: lower,
+        includeLower: includeLower,
+        upper: upper,
+        includeUpper: includeUpper,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
       lastLogDateIsNull() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(const FilterCondition.isNull(
@@ -1466,6 +1836,61 @@ extension UserEntityQueryFilter
     });
   }
 
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition> noorEnergyEqualTo(
+      int value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'noorEnergy',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      noorEnergyGreaterThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        include: include,
+        property: r'noorEnergy',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      noorEnergyLessThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.lessThan(
+        include: include,
+        property: r'noorEnergy',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition> noorEnergyBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.between(
+        property: r'noorEnergy',
+        lower: lower,
+        includeLower: includeLower,
+        upper: upper,
+        includeUpper: includeUpper,
+      ));
+    });
+  }
+
   QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition> roleEqualTo(
       UserRole value) {
     return QueryBuilder.apply(this, (query) {
@@ -1516,6 +1941,423 @@ extension UserEntityQueryFilter
         upper: upper,
         includeUpper: includeUpper,
       ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      scholarRankEqualTo(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'scholarRank',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      scholarRankGreaterThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        include: include,
+        property: r'scholarRank',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      scholarRankLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.lessThan(
+        include: include,
+        property: r'scholarRank',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      scholarRankBetween(
+    String lower,
+    String upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.between(
+        property: r'scholarRank',
+        lower: lower,
+        includeLower: includeLower,
+        upper: upper,
+        includeUpper: includeUpper,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      scholarRankStartsWith(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.startsWith(
+        property: r'scholarRank',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      scholarRankEndsWith(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.endsWith(
+        property: r'scholarRank',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      scholarRankContains(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.contains(
+        property: r'scholarRank',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      scholarRankMatches(String pattern, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.matches(
+        property: r'scholarRank',
+        wildcard: pattern,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      scholarRankIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'scholarRank',
+        value: '',
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      scholarRankIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        property: r'scholarRank',
+        value: '',
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition> scholarXpEqualTo(
+      int value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'scholarXp',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      scholarXpGreaterThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        include: include,
+        property: r'scholarXp',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition> scholarXpLessThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.lessThan(
+        include: include,
+        property: r'scholarXp',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition> scholarXpBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.between(
+        property: r'scholarXp',
+        lower: lower,
+        includeLower: includeLower,
+        upper: upper,
+        includeUpper: includeUpper,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      unlockedCosmeticsElementEqualTo(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'unlockedCosmetics',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      unlockedCosmeticsElementGreaterThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        include: include,
+        property: r'unlockedCosmetics',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      unlockedCosmeticsElementLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.lessThan(
+        include: include,
+        property: r'unlockedCosmetics',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      unlockedCosmeticsElementBetween(
+    String lower,
+    String upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.between(
+        property: r'unlockedCosmetics',
+        lower: lower,
+        includeLower: includeLower,
+        upper: upper,
+        includeUpper: includeUpper,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      unlockedCosmeticsElementStartsWith(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.startsWith(
+        property: r'unlockedCosmetics',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      unlockedCosmeticsElementEndsWith(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.endsWith(
+        property: r'unlockedCosmetics',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      unlockedCosmeticsElementContains(String value,
+          {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.contains(
+        property: r'unlockedCosmetics',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      unlockedCosmeticsElementMatches(String pattern,
+          {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.matches(
+        property: r'unlockedCosmetics',
+        wildcard: pattern,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      unlockedCosmeticsElementIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'unlockedCosmetics',
+        value: '',
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      unlockedCosmeticsElementIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        property: r'unlockedCosmetics',
+        value: '',
+      ));
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      unlockedCosmeticsLengthEqualTo(int length) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(
+        r'unlockedCosmetics',
+        length,
+        true,
+        length,
+        true,
+      );
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      unlockedCosmeticsIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(
+        r'unlockedCosmetics',
+        0,
+        true,
+        0,
+        true,
+      );
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      unlockedCosmeticsIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(
+        r'unlockedCosmetics',
+        0,
+        false,
+        999999,
+        true,
+      );
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      unlockedCosmeticsLengthLessThan(
+    int length, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(
+        r'unlockedCosmetics',
+        0,
+        true,
+        length,
+        include,
+      );
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      unlockedCosmeticsLengthGreaterThan(
+    int length, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(
+        r'unlockedCosmetics',
+        length,
+        include,
+        999999,
+        true,
+      );
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterFilterCondition>
+      unlockedCosmeticsLengthBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(
+        r'unlockedCosmetics',
+        lower,
+        includeLower,
+        upper,
+        includeUpper,
+      );
     });
   }
 
@@ -1704,6 +2546,19 @@ extension UserEntityQuerySortBy
     });
   }
 
+  QueryBuilder<UserEntity, UserEntity, QAfterSortBy> sortByLastEnergyRegen() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'lastEnergyRegen', Sort.asc);
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterSortBy>
+      sortByLastEnergyRegenDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'lastEnergyRegen', Sort.desc);
+    });
+  }
+
   QueryBuilder<UserEntity, UserEntity, QAfterSortBy> sortByLastLogDate() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'lastLogDate', Sort.asc);
@@ -1740,6 +2595,18 @@ extension UserEntityQuerySortBy
     });
   }
 
+  QueryBuilder<UserEntity, UserEntity, QAfterSortBy> sortByNoorEnergy() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'noorEnergy', Sort.asc);
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterSortBy> sortByNoorEnergyDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'noorEnergy', Sort.desc);
+    });
+  }
+
   QueryBuilder<UserEntity, UserEntity, QAfterSortBy> sortByRole() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'role', Sort.asc);
@@ -1749,6 +2616,30 @@ extension UserEntityQuerySortBy
   QueryBuilder<UserEntity, UserEntity, QAfterSortBy> sortByRoleDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'role', Sort.desc);
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterSortBy> sortByScholarRank() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'scholarRank', Sort.asc);
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterSortBy> sortByScholarRankDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'scholarRank', Sort.desc);
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterSortBy> sortByScholarXp() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'scholarXp', Sort.asc);
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterSortBy> sortByScholarXpDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'scholarXp', Sort.desc);
     });
   }
 
@@ -1902,6 +2793,19 @@ extension UserEntityQuerySortThenBy
     });
   }
 
+  QueryBuilder<UserEntity, UserEntity, QAfterSortBy> thenByLastEnergyRegen() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'lastEnergyRegen', Sort.asc);
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterSortBy>
+      thenByLastEnergyRegenDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'lastEnergyRegen', Sort.desc);
+    });
+  }
+
   QueryBuilder<UserEntity, UserEntity, QAfterSortBy> thenByLastLogDate() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'lastLogDate', Sort.asc);
@@ -1938,6 +2842,18 @@ extension UserEntityQuerySortThenBy
     });
   }
 
+  QueryBuilder<UserEntity, UserEntity, QAfterSortBy> thenByNoorEnergy() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'noorEnergy', Sort.asc);
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterSortBy> thenByNoorEnergyDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'noorEnergy', Sort.desc);
+    });
+  }
+
   QueryBuilder<UserEntity, UserEntity, QAfterSortBy> thenByRole() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'role', Sort.asc);
@@ -1947,6 +2863,30 @@ extension UserEntityQuerySortThenBy
   QueryBuilder<UserEntity, UserEntity, QAfterSortBy> thenByRoleDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'role', Sort.desc);
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterSortBy> thenByScholarRank() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'scholarRank', Sort.asc);
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterSortBy> thenByScholarRankDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'scholarRank', Sort.desc);
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterSortBy> thenByScholarXp() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'scholarXp', Sort.asc);
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QAfterSortBy> thenByScholarXpDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'scholarXp', Sort.desc);
     });
   }
 
@@ -1997,6 +2937,13 @@ extension UserEntityQueryWhereDistinct
     });
   }
 
+  QueryBuilder<UserEntity, UserEntity, QDistinct>
+      distinctByEquippedCosmetics() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'equippedCosmetics');
+    });
+  }
+
   QueryBuilder<UserEntity, UserEntity, QDistinct> distinctByFamilyId(
       {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
@@ -2031,6 +2978,12 @@ extension UserEntityQueryWhereDistinct
     });
   }
 
+  QueryBuilder<UserEntity, UserEntity, QDistinct> distinctByLastEnergyRegen() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'lastEnergyRegen');
+    });
+  }
+
   QueryBuilder<UserEntity, UserEntity, QDistinct> distinctByLastLogDate() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'lastLogDate');
@@ -2050,9 +3003,35 @@ extension UserEntityQueryWhereDistinct
     });
   }
 
+  QueryBuilder<UserEntity, UserEntity, QDistinct> distinctByNoorEnergy() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'noorEnergy');
+    });
+  }
+
   QueryBuilder<UserEntity, UserEntity, QDistinct> distinctByRole() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'role');
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QDistinct> distinctByScholarRank(
+      {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'scholarRank', caseSensitive: caseSensitive);
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QDistinct> distinctByScholarXp() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'scholarXp');
+    });
+  }
+
+  QueryBuilder<UserEntity, UserEntity, QDistinct>
+      distinctByUnlockedCosmetics() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'unlockedCosmetics');
     });
   }
 
@@ -2101,6 +3080,13 @@ extension UserEntityQueryProperty
     });
   }
 
+  QueryBuilder<UserEntity, List<String>, QQueryOperations>
+      equippedCosmeticsProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'equippedCosmetics');
+    });
+  }
+
   QueryBuilder<UserEntity, String?, QQueryOperations> familyIdProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'familyId');
@@ -2132,6 +3118,13 @@ extension UserEntityQueryProperty
     });
   }
 
+  QueryBuilder<UserEntity, DateTime?, QQueryOperations>
+      lastEnergyRegenProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'lastEnergyRegen');
+    });
+  }
+
   QueryBuilder<UserEntity, DateTime?, QQueryOperations> lastLogDateProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'lastLogDate');
@@ -2150,9 +3143,34 @@ extension UserEntityQueryProperty
     });
   }
 
+  QueryBuilder<UserEntity, int, QQueryOperations> noorEnergyProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'noorEnergy');
+    });
+  }
+
   QueryBuilder<UserEntity, UserRole, QQueryOperations> roleProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'role');
+    });
+  }
+
+  QueryBuilder<UserEntity, String, QQueryOperations> scholarRankProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'scholarRank');
+    });
+  }
+
+  QueryBuilder<UserEntity, int, QQueryOperations> scholarXpProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'scholarXp');
+    });
+  }
+
+  QueryBuilder<UserEntity, List<String>, QQueryOperations>
+      unlockedCosmeticsProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'unlockedCosmetics');
     });
   }
 

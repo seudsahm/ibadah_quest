@@ -1,4 +1,7 @@
 import 'dart:convert';
+import 'dart:io';
+import 'package:path_provider/path_provider.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -70,11 +73,116 @@ class StoryService extends _$StoryService {
 
   Future<List<IslamicStory>> _loadStories() async {
     try {
-      final jsonString =
-          await rootBundle.loadString('assets/data/islamic_stories.json');
-      final List<dynamic> jsonList = json.decode(jsonString);
-      return jsonList.map((e) => IslamicStory.fromJson(e)).toList();
+      final dir = await getApplicationDocumentsDirectory();
+      final file = File('${dir.path}/islamic_stories.json');
+
+      String jsonString;
+      if (await file.exists()) {
+        jsonString = await file.readAsString();
+      } else {
+        debugPrint(
+            'StoryService: stories file missing, attempting fallback...');
+        try {
+          jsonString =
+              await rootBundle.loadString('assets/data/islamic_stories.json');
+        } catch (_) {
+          return [];
+        }
+      }
+
+      if (jsonString.isEmpty) return [];
+
+      final dynamic decoded = json.decode(jsonString);
+      List<dynamic>?
+          jsonList; // Made nullable to handle direct return from map parsing
+
+      if (decoded is List) {
+        jsonList = decoded;
+      } else if (decoded is Map<String, dynamic>) {
+        // Parse the "Prophets" style JSON structure
+        // Structure: { "1": { "Prophet Name": { "Full Story": ..., "Intro": ... } } }
+
+        final List<IslamicStory> parsedStories = [];
+
+        decoded.forEach((key, value) {
+          try {
+            if (value is Map<String, dynamic> && value.isNotEmpty) {
+              final String title = value.keys.first;
+              final dynamic content = value[title];
+
+              String storyText = "";
+              String lessonText = "";
+
+              if (content is Map<String, dynamic>) {
+                lessonText = content['Intro']?.toString() ??
+                    "Learn about the life of $title.";
+
+                final fullStory = content['Full Story'];
+                if (fullStory is Map<String, dynamic>) {
+                  final buffer = StringBuffer();
+                  fullStory.forEach((sectionTitle, sectionContent) {
+                    // Make section titles bold or distinct
+                    buffer.writeln("\n$sectionTitle");
+                    buffer.writeln("-" * sectionTitle.length);
+
+                    if (sectionContent is List) {
+                      for (var line in sectionContent) {
+                        buffer.writeln(line.toString());
+                        buffer.writeln(""); // Spacing
+                      }
+                    } else {
+                      buffer.writeln(sectionContent.toString());
+                    }
+                  });
+                  storyText = buffer.toString();
+                } else {
+                  storyText =
+                      fullStory?.toString() ?? "Story content not available.";
+                }
+              }
+
+              parsedStories.add(IslamicStory(
+                id: key,
+                title: title,
+                category: "Prophets",
+                ageGroup: "All Ages",
+                estimatedReadTime: (storyText.length / 1000)
+                    .ceil()
+                    .clamp(5, 30), // Rough estimate
+                xpReward: 100,
+                story: storyText,
+                lesson: lessonText,
+              ));
+            }
+          } catch (e) {
+            debugPrint(
+                'StoryService: Error parsing individual story ($key): $e');
+          }
+        });
+
+        if (parsedStories.isEmpty) {
+          debugPrint(
+              'StoryService: Parsed map but found no valid stories. Checking for generic list...');
+          // Fallback check for "stories" key just in case generic format uses Map
+          if (decoded.containsKey('stories') && decoded['stories'] is List) {
+            jsonList = decoded['stories'];
+          } else {
+            return [];
+          }
+        } else {
+          return parsedStories;
+        }
+      } else {
+        return [];
+      }
+
+      // Only runs if we fell back to jsonList (generic format)
+      if (jsonList != null) {
+        return jsonList.map((e) => IslamicStory.fromJson(e)).toList();
+      }
+      return [];
     } catch (e) {
+      debugPrint('StoryService: Error loading stories: $e');
       return [];
     }
   }

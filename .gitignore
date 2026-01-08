@@ -56,3 +56,6 @@ supabase_schema.sql
 
 # vscode launch.json
 .vscode/launch.json
+
+backups/
+assets_backup/

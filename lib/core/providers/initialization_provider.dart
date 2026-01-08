@@ -28,25 +28,25 @@ Future<bool> initialization(InitializationRef ref) async {
         ..description = 'Perform the morning prayer on time.'
         ..xpReward = 50
         ..frequency = QuestFrequency.daily
-        ..category = 'Prayer',
+        ..category = QuestCategory.fard,
       QuestEntity()
         ..title = 'Read Quran'
         ..description = 'Read at least one page of the Quran.'
         ..xpReward = 30
         ..frequency = QuestFrequency.daily
-        ..category = 'Quran',
+        ..category = QuestCategory.learning,
       QuestEntity()
         ..title = 'Give Charity'
         ..description = 'Give a small amount of charity (Sadaqah).'
         ..xpReward = 40
         ..frequency = QuestFrequency.oneTime
-        ..category = 'Charity',
+        ..category = QuestCategory.sunnah,
       QuestEntity()
         ..title = 'Smile at a Brother'
         ..description = 'Smiling is charity.'
         ..xpReward = 10
         ..frequency = QuestFrequency.daily
-        ..category = 'Sunnah',
+        ..category = QuestCategory.sunnah,
     ];
 
     await db.writeTxn(() async {

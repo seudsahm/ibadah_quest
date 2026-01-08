@@ -6,7 +6,7 @@ part of 'khitmah_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$khitmahControllerHash() => r'ffa95be07071d533a7f4c3b6871568e7fe545118';
+String _$khitmahControllerHash() => r'de2d5b3bd76c4e16d116c8379749f005222c1d45';
 
 /// See also [KhitmahController].
 @ProviderFor(KhitmahController)
